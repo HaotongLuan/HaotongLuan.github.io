@@ -135,13 +135,28 @@
 
     section { margin-bottom:36px; }
 
-    #publications, #news, #education, #research-experience { scroll-margin-top:24px; }
+    #demo, #publications, #news, #education, #research-experience { scroll-margin-top:24px; }
 
     section h2 { font-size:20px; font-weight:bold; margin-bottom:4px; }
 
     section .sec-rule { border:none; border-top:1px solid var(--border); margin-bottom:16px; }
 
     section h3 { font-size:17px; font-weight:bold; margin:18px 0 4px; }
+
+
+    .demo-showcase { margin-bottom:40px; }
+
+    .demo-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:center; }
+
+    .demo-video { display:block; width:100%; max-height:360px; object-fit:contain; background:#000; border:1px solid var(--border); border-radius:4px; }
+
+    .demo-summary h3 { color:var(--link); margin-bottom:8px; }
+
+    .demo-summary p { margin-bottom:10px; }
+
+    .demo-metrics { color:var(--text-muted); }
+
+    .demo-more { font-weight:bold; }
 
     .pub-item {
 
@@ -173,6 +188,10 @@
     @media (max-width:760px) {
 
       .pub-item { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:32px; }
+
+      .demo-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+
+      .demo-video { max-height:none; }
 
     }
 
@@ -330,6 +349,8 @@
 
   <div class="topbar-right">
 
+    <a href="#demo" class="en">Demo/</a><a href="#demo" class="cn">演示/</a>
+
     <a href="#publications" class="en">Publications/</a><a href="#publications" class="cn">论文/</a>
 
     <a href="#news" class="en">News/</a><a href="#news" class="cn">动态/</a>
@@ -431,6 +452,39 @@
   </div>
 
 </div>
+
+<!-- ===== FEATURED DEMO ===== -->
+
+<section id="demo" class="demo-showcase">
+
+  <h2 class="en">Featured Demo</h2><h2 class="cn">最新演示</h2>
+
+  <hr class="sec-rule">
+
+  <div class="demo-grid">
+
+    <a href="demo-wuji-piano.html" aria-label="Open the full Wuji Hand piano demo">
+      <video class="demo-video" src="demos/wuji-piano-supermimic.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+    </a>
+
+    <div class="demo-summary">
+      <div class="en">
+        <h3>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2</h3>
+        <p>A 46-DoF bimanual controller combines fingering planning, sub-millimeter kinematic references, and differentiable world-model BPTT for physical piano contact.</p>
+        <p class="demo-metrics">Trained from scratch in about 30 minutes on one H200 GPU, with 0 audible wrong notes in the reported full-piece tests.</p>
+        <a class="demo-more" href="demo-wuji-piano.html">View the full introduction and demo &rarr;</a>
+      </div>
+      <div class="cn">
+        <h3>基于双灵巧手（Wuji Hand 2.2）的高精度实时物理钢琴演奏控制</h3>
+        <p>面向 46 自由度双灵巧手与 61 键真实物理钢琴，融合指法规划、亚毫米运动学参考和可微世界模型 BPTT，完成闭环物理击键控制。</p>
+        <p class="demo-metrics">单张 H200 约 30 分钟从零训练，完整曲目测试中实现 0 个听觉错音。</p>
+        <a class="demo-more" href="demo-wuji-piano.html">查看完整介绍和 Demo &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
 
 <!-- ===== PUBLICATIONS EN ===== -->
 
