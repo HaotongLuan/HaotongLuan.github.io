@@ -25,18 +25,18 @@
 <h2>Measured results</h2>
 <table><thead><tr><th>Piece</th><th>Duration</th><th>Audible wrong notes</th><th>Precision</th><th>Note recall</th><th>Beat timing</th><th>Training time</th></tr></thead><tbody>
 <tr><td><strong>Night Cruising</strong></td><td>49.27 s</td><td><strong>0</strong> across 327 onsets</td><td><strong>99.92%</strong></td><td><strong>98.79%</strong></td><td><strong>99.2%</strong> green-key timing</td><td>30.6 min</td></tr>
-<tr><td><strong>Flight of the Bumblebee</strong></td><td>32.13 s</td><td><strong>0</strong> across 303 onsets</td><td><strong>97.59%</strong></td><td><strong>84.59%</strong></td><td><strong>97.5%</strong> green-key timing</td><td>30.1 min</td></tr>
+
 </tbody></table>
-<p>Both pieces are evaluated with 200 Hz physical key contacts and recorded piano samples. The resulting motion keeps the wrists stable, avoids arm flips, and preserves continuous feedback between the hands, piano, and controller.</p>
+<p>The reported piece is evaluated with 200 Hz physical key contacts and recorded piano samples. The resulting motion keeps the wrists stable, avoids arm flips, and preserves continuous feedback between the hands, piano, and controller.</p>
 </div>
 <div class="cn copy"><h1>基于双灵巧手（Wuji Hand 2.2）的高精度实时物理钢琴演奏控制</h1><p>下面展示完整技术介绍和 Demo 视频。</p><div class="actions"><a href="demos/wuji-piano-supermimic.mp4" target="_blank" rel="noopener">打开视频文件</a></div><video class="demo-video" src="demos/wuji-piano-supermimic.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>基于双灵巧手（Wuji Hand 2.2）的高精度实时物理钢琴演奏控制</h1>
 <blockquote>
 <p><strong>项目简介（可直接放主页 Hero / Summary 区）</strong><br />
-本项目面向 <strong>46 自由度双灵巧手（Bimanual Wuji Hand 2.2）</strong> 与 <strong>61 键真实物理铰链钢琴</strong>，构建了一套融合 <strong>音乐指法规划 + 亚毫米运动学参考 + 可微世界模型解析梯度强化学习（Model-Based BPTT）</strong> 的端到端双臂灵巧操作控制框架。全部训练与评估均在 <strong>100% 真实 MuJoCo 刚体接触物理</strong>下完成，音频完全由 200 Hz 真实物理琴键触发 Yamaha C5 实录三角钢琴采样生成（零 MIDI 伪造音轨）。在单张 H200 GPU 上仅需 <strong>~30 分钟（约 0.26M 环境步）</strong>，即可完成整首高难度双手曲目的从零训练，在完整高潮版 <em>Night Cruising</em>（49.3 s）与高速半音阶 <em>Flight of the Bumblebee</em>（32.1 s）上均实现 <strong>200 Hz 真物理实录音频 <code>0</code> 听觉错音</strong>、<strong><code>99.2% / 97.5%</code> 节拍零漂移绿键卡拍</strong> 与 <strong>零手腕翻转的平稳类人演奏姿态</strong>。</p>
+本项目面向 <strong>46 自由度双灵巧手（Bimanual Wuji Hand 2.2）</strong> 与 <strong>61 键真实物理铰链钢琴</strong>，构建了一套融合 <strong>音乐指法规划 + 亚毫米运动学参考 + 可微世界模型解析梯度强化学习（Model-Based BPTT）</strong> 的端到端双臂灵巧操作控制框架。全部训练与评估均在 <strong>100% 真实 MuJoCo 刚体接触物理</strong>下完成，音频完全由 200 Hz 真实物理琴键触发 Yamaha C5 实录三角钢琴采样生成（零 MIDI 伪造音轨）。在单张 H200 GPU 上仅需 <strong>~30 分钟（约 0.26M 环境步）</strong>，即可完成完整高潮版 <em>Night Cruising</em>（49.3 s）的从零训练，实现 <strong>200 Hz 真物理实录音频 <code>0</code> 听觉错音</strong>、<strong><code>99.2%</code> 节拍零漂移绿键卡拍</strong> 与 <strong>零手腕翻转的平稳类人演奏姿态</strong>。</p>
 </blockquote>
 <p><em>(English Tagline for Bilingual Homepage)</em>  </p>
 <blockquote>
-<p><strong>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2:</strong> A hierarchical reference-guided residual control framework trained via differentiable world-model BPTT and continuous mid-step anti-collision guards. Trained from scratch in <strong>~30 min (<code>0.26M</code> env steps) on a single H200 GPU</strong>, achieving <strong>0 audible wrong notes across 630 real-MuJoCo Yamaha C5 grand piano onsets</strong> (<code>99.92%</code> precision, <code>98.8%</code> note recall, <code>0.000 ms</code> beat drift) on full-climax <em>Night Cruising</em> and <em>Flight of the Bumblebee</em>.</p>
+<p><strong>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2:</strong> A hierarchical reference-guided residual control framework trained via differentiable world-model BPTT and continuous mid-step anti-collision guards. Trained from scratch in <strong>~30 min (<code>0.26M</code> env steps) on a single H200 GPU</strong>, achieving <strong>0 audible wrong notes across 327 real-MuJoCo Yamaha C5 grand piano onsets</strong> (<code>99.92%</code> precision, <code>98.79%</code> note recall, <code>0.000 ms</code> beat drift) on full-climax <em>Night Cruising</em>.</p>
 </blockquote>
 <hr />
 <h2>一、整体控制策略解析（三层分层残差架构）</h2>
@@ -126,18 +126,6 @@ $$u_t = \text{clip}!\left(q_{\text{ref}}(t+1) + s_{\text{res}} \odot a_t,\; u_{\
 <td style="text-align: right;"><strong><code>1.58 mm</code> / <code>2.85°/帧</code></strong></td>
 <td style="text-align: right;"><strong><code>1.84 cm</code> / <code>1.20 rad/s</code></strong></td>
 <td style="text-align: right;"><code>30.6 min</code></td>
-</tr>
-<tr>
-<td><strong>Flight of the Bumblebee</strong>（野蜂飞舞 · <code>0.65×</code>）</td>
-<td style="text-align: right;"><code>32.13s / 32.15s</code></td>
-<td style="text-align: right;"><strong><code>0</code></strong>（303 次起音全对）</td>
-<td style="text-align: right;"><strong><code>97.59%</code></strong></td>
-<td style="text-align: right;"><strong><code>84.59%</code></strong>（302/357）</td>
-<td style="text-align: right;"><strong><code>89.36%</code></strong>（<code>89.72%</code>）</td>
-<td style="text-align: right;"><strong><code>97.5%</code></strong></td>
-<td style="text-align: right;"><strong><code>2.75 mm</code> / <code>2.34°/帧</code></strong></td>
-<td style="text-align: right;"><strong><code>2.88 cm</code> / <code>1.28 rad/s</code></strong></td>
-<td style="text-align: right;"><code>30.1 min</code></td>
 </tr>
 </tbody>
 </table></div>
