@@ -150,7 +150,7 @@
 
     .demo-video-link { display:flex; align-items:center; justify-content:center; min-width:0; }
 
-    .demo-video { display:block; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; background:#000; border:1px solid var(--border); border-radius:4px; }
+    .demo-video { display:block; width:100%; height:300px; max-width:100%; max-height:none; object-fit:contain; background:#000; border:1px solid var(--border); border-radius:4px; }
 
     .demo-summary h3 { color:var(--link); margin-bottom:8px; }
 
@@ -1310,31 +1310,6 @@
 <!-- ===== JS ===== -->
 
 <script>
-
-function fitDemoVideo(){
-  if(window.innerWidth<=760){ return; }
-  document.querySelectorAll('.demo-grid').forEach(function(grid){
-    var video=grid.querySelector('.demo-video');
-    var summary=grid.querySelector('.demo-summary');
-    var link=grid.querySelector('.demo-video-link');
-    if(!video||!summary||!link||!video.videoWidth||!video.videoHeight){ return; }
-    var ratio=video.videoWidth/video.videoHeight;
-    var target=summary.getBoundingClientRect().height;
-    var maxWidth=link.getBoundingClientRect().width;
-    var height=Math.min(target*0.9,maxWidth/ratio);
-    video.style.height=height+'px';
-    video.style.width=(height*ratio)+'px';
-  });
-}
-
-document.querySelectorAll('.demo-video').forEach(function(video){
-  video.addEventListener('loadedmetadata',fitDemoVideo);
-  if(video.readyState>=1){ fitDemoVideo(); }
-});
-window.addEventListener('resize',fitDemoVideo);
-window.addEventListener('load',fitDemoVideo);
-requestAnimationFrame(fitDemoVideo);
-setTimeout(fitDemoVideo,500);
 
 function toggleNews(){
 
