@@ -1321,15 +1321,20 @@ function fitDemoVideo(){
     var ratio=video.videoWidth/video.videoHeight;
     var target=summary.getBoundingClientRect().height;
     var maxWidth=link.getBoundingClientRect().width;
-    var height=Math.min(target,maxWidth/ratio);
+    var height=Math.min(target*0.9,maxWidth/ratio);
     video.style.height=height+'px';
     video.style.width=(height*ratio)+'px';
   });
 }
 
-document.querySelectorAll('.demo-video').forEach(function(video){video.addEventListener('loadedmetadata',fitDemoVideo);});
+document.querySelectorAll('.demo-video').forEach(function(video){
+  video.addEventListener('loadedmetadata',fitDemoVideo);
+  if(video.readyState>=1){ fitDemoVideo(); }
+});
 window.addEventListener('resize',fitDemoVideo);
+window.addEventListener('load',fitDemoVideo);
 requestAnimationFrame(fitDemoVideo);
+setTimeout(fitDemoVideo,500);
 
 function toggleNews(){
 
