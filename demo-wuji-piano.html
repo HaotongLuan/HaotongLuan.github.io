@@ -1,131 +1,562 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Call of Silence Demo | Haotong Luan</title><style>:root{--bg:#eef4fb;--text:#222;--link:#268bd2;--border:#ddd}[data-theme="dark"]{--bg:#1a1a2e;--text:#d8d8d8;--link:#5dade2;--border:#333}*{box-sizing:border-box}body{font-family:Lato,'Noto Sans SC','Microsoft YaHei',Verdana,sans-serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:42px 24px 60px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1.5px dashed var(--border);padding-bottom:12px;margin-bottom:28px}.top button{border:0;background:none;color:var(--link);font:inherit;cursor:pointer}.demo-video{width:100%;display:block;background:#000;border:1px solid var(--border);border-radius:4px;margin:18px 0 28px;max-height:680px;object-fit:contain}.copy{max-width:980px}h1{font-size:30px;line-height:1.25;margin:0 0 12px}h2{font-size:21px;border-bottom:1px solid var(--border);padding-bottom:5px;margin:28px 0 10px}p{margin:0 0 12px}li{margin-bottom:6px}table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}.cn{display:none}html[lang="zh"] .en{display:none}html[lang="zh"] .cn{display:block}.actions{margin:12px 0 26px}@media(max-width:700px){body{padding:28px 16px 48px}h1{font-size:25px}table{font-size:12px;display:block;overflow-x:auto}}</style></head><body><nav class="top"><a href="index.html" class="en">← Back to homepage</a><a href="index.html" class="cn">← 返回主页</a><span><button onclick="toggleLang()" id="langBtn">EN | 中</button> <button onclick="toggleTheme()" id="themeBtn">☾</button></span></nav><div class="en copy"><h1>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em></h1><p>A complete technical introduction and the live demonstration are shown below.</p><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">Open video file</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><p>This project extends real-physics dexterous performance from a single piano to a complete multi-robot chamber band. Three bimanual robotic musicians use six Wuji Hand 2.2 dexterous hands and six 7-DoF Franka Panda arms, with 139 actuated dexterous degrees of freedom across one concert stage.</p>
-<p>The 69.2-second arrangement of <em>Call of Silence</em> spans a 61-key hinged grand piano, a four-string curved-bridge bowed violin, and a four-string electric bass. Each musician is trained and evaluated under 100% real 200 Hz MuJoCo rigid-body contact physics. Every sound is triggered by physical key, fingering-and-bowing, or fretting-and-plucking contacts, with no fabricated MIDI playback track.</p>
-<h2>Unified control architecture</h2><ol><li><strong>Shared score and clock.</strong> All three musicians follow one 0.05 s timeline for cross-instrument synchronization.</li><li><strong>Instrument-specific priors.</strong> Piano fingering uses Viterbi planning and analytical inverse kinematics. Violin control models 40 fingerboard contacts and curved bow tracks. Bass control models 48 fret contacts and alternating finger plucks.</li><li><strong>Differentiable residual control.</strong> A differentiable world model and model-based BPTT refine bounded residual actions around the kinematic references.</li></ol>
-<h2>Training, audio, and stage rendering</h2><ul><li>All three robots share a 200 Hz physics clock with 0.005 s × 10 substeps and zero accumulated cross-robot timing drift.</li><li>Real MuJoCo contact events trigger recorded piano, bowed-violin, and electric-bass samples.</li><li>The final render places all three bimanual Panda systems on one symmetric concert stage.</li></ul>
-<h2>Full-piece results</h2><table><thead><tr><th>Musician</th><th>DOF</th><th>Notes</th><th>Left hit / timing</th><th>Right hit / timing</th><th>Wrong notes</th><th>Gate</th></tr></thead><tbody><tr><td><strong>Grand piano</strong></td><td>46</td><td>368</td><td><strong>97.0% / 96.5%</strong></td><td><strong>97.8% / 97.8%</strong></td><td><strong>3</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Bowed violin</strong></td><td>47</td><td>93</td><td><strong>96.8% / 96.8%</strong></td><td><strong>96.8% / 96.8%</strong></td><td><strong>1</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Electric bass</strong></td><td>46</td><td>104</td><td><strong>100.0% / 100.0%</strong></td><td><strong>100.0% / 100.0%</strong></td><td><strong>0</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Full ensemble</strong></td><td><strong>139</strong></td><td><strong>565</strong></td><td><strong>96.8%–100.0%</strong></td><td><strong>96.8%–100.0%</strong></td><td><strong>4</strong></td><td><strong>ALL PASS</strong></td></tr></tbody></table>
-<p>The complete arrangement demonstrates synchronized multi-instrument dexterous control, real contact-triggered sound, stable arm motion, and a single-stage presentation.</p></div><div class="cn copy"><h1>基于多机双灵巧手（Wuji Hand 2.2）的真实物理室内乐队合奏控制：《Call of Silence》</h1><p>下面展示完整技术介绍和 Demo 视频。</p><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">打开视频文件</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><blockquote>
-<p><strong>项目简介（可直接放主页 Hero / Summary 区）</strong><br />
-本项目将双灵巧手真物理演奏从单一钢琴进一步扩展至 <strong>跨乐器多机协同的完整室内乐队（3 台双臂机器人 · 6 只 Wuji Hand 2.2 灵巧手 · 6 条 7 轴 Franka Panda 机械臂 · 共 139 个灵巧控制自由度）</strong>，在同一座 3D 音乐厅聚光灯舞台上完整合奏泽野弘之经典曲目 <strong><em>Call of Silence</em>（69.2 s 完整高潮版）</strong>。乐队由 <strong>61 键真实物理三角钢琴、4 弦弧形弓桥真实物理拉弓小提琴、4 弦 12 品真实物理电贝斯</strong> 组成：每台乐手独立在 <strong>100% 真实 MuJoCo 200 Hz 刚体接触物理</strong> 下，通过 <strong>“乐器专属指法与运动学先验 + 可微世界模型解析梯度强化学习（Model-Based BPTT）”</strong> 完成训练与闭环推理；全部音轨严格由 200 Hz 真实物理触键、按弦+拉弓、按品+拨弦耦合事件触发实录乐器采样生成（<strong>零 MIDI 伪造音轨</strong>）。全员 <strong>6 只机械手全部独立通过 200 Hz 严格门禁</strong>（逐手命中率 <code>96.8%–100.0%</code>、±55 ms 节拍同步率 <code>96.5%–100.0%</code>、全曲 561 次实录起音仅 4 处极微弱误触、电贝斯 <code>100.0% / 0</code> 错音），实现多机零漂移实时合奏与电影级一体舞台呈现。</p>
-</blockquote>
-<p><em>(English Tagline for Bilingual Homepage)</em>  </p>
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Call of Silence Training Details | Haotong Luan</title><style>:root{--bg:#eef4fb;--text:#222;--link:#268bd2;--border:#ddd}[data-theme="dark"]{--bg:#1a1a2e;--text:#d8d8d8;--link:#5dade2;--border:#333}*{box-sizing:border-box}body{font-family:Lato,'Noto Sans SC','Microsoft YaHei',Verdana,sans-serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:42px 24px 60px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1.5px dashed var(--border);padding-bottom:12px;margin-bottom:28px}.top button{border:0;background:none;color:var(--link);font:inherit;cursor:pointer}.demo-video{width:100%;display:block;background:#000;border:1px solid var(--border);border-radius:4px;margin:18px 0 28px;max-height:680px;object-fit:contain}.copy{max-width:1000px}h1{font-size:30px;line-height:1.25;margin:0 0 12px}h2{font-size:21px;border-bottom:1px solid var(--border);padding-bottom:5px;margin:28px 0 10px}h3{font-size:18px}p{margin:0 0 12px}li{margin-bottom:6px}table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}th{font-weight:bold}.cn{display:none}html[lang="zh"] .en{display:none}html[lang="zh"] .cn{display:block}.actions{margin:12px 0 26px}pre{overflow-x:auto;background:rgba(0,0,0,.04);padding:12px}code{overflow-wrap:anywhere}@media(max-width:700px){body{padding:28px 16px 48px}h1{font-size:25px}table{font-size:12px;display:block;overflow-x:auto}}</style></head><body><nav class="top"><a href="index.html" class="en">← Back to homepage</a><a href="index.html" class="cn">← 返回主页</a><span><button onclick="toggleLang()" id="langBtn">中 | EN</button> <button onclick="toggleTheme()" id="themeBtn">☾</button></span></nav><div class="en copy"><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">Open video file</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em></h1>
+<p>This page contains the complete engineering record for the <em>Call of Silence</em> robot band, including the two-generation system evolution, hardware scheduling, score alignment, instrument-specific kinematics, world-model training, residual Actor-Critic BPTT, hard-example mining, and 200 Hz acceptance audits.</p>
+<h2>Training speed and system scale</h2>
+<p>The band runs in MuJoCo 4.0.1 with a 200 Hz physics clock and 20 Hz policy control. The 69.20-second arrangement is represented by 1,385 control steps. On the shared 8×H200 Vesta node, the final laser fine-tuning stages cross the strict per-hand gate in about 4–5 minutes for piano and keyboard strings, while the complete violin, bass, and drum branches are trained in minutes to tens of minutes.</p>
+<p>The models are compact and CPU MuJoCo sampling is a central throughput factor. The training pipeline therefore combines explicit GPU binding, BF16 MLP computation with FP32 state and reward integration, online replay, multi-step world-model loss, differentiable BPTT imagination, and deterministic 200 Hz full-piece audits.</p>
+<h2>End-to-end training pipeline</h2>
+<ol><li><strong>Symbolic score and shared clock.</strong> A 150 BPM F-sharp-minor score is aligned to a shared 0.05-second timeline.</li><li><strong>Instrument-specific reference generation.</strong> Fingering, fret, bow, and drum-stick plans are converted into analytical Jacobian IK trajectories without motion capture.</li><li><strong>Real contact collection.</strong> CPU threads advance parallel MuJoCo environments at 200 Hz and stream state transitions into a GPU replay buffer.</li><li><strong>World Model training.</strong> A zero-initialized residual dynamics model learns multi-step autoregressive state transitions with normalized targets and masked episode boundaries.</li><li><strong>Actor-Critic BPTT.</strong> The Actor rolls out bounded residual actions through the frozen differentiable world model. Differentiable FK and instrument-specific physical rewards send gradients through 10–12 imagined steps.</li><li><strong>Hard-mining acceptance loop.</strong> Missed, late, and wrong-contact frames are oversampled before the next physical collection round. Deterministic full-piece evaluations enforce per-hand hit, timing, and wrong-note gates.</li></ol>
+<h2>Instrument-specific physical control</h2>
+<ul><li><strong>Piano.</strong> A 46-DoF bimanual hand controls a 61-key hinged piano with Viterbi fingering, analytical fingertip IK, sweep guards, and hard-example mining.</li><li><strong>Bowed violin.</strong> A 47-DoF model couples 40 fingerboard contacts to four curved bow tracks and a wrist yaw degree of freedom.</li><li><strong>Electric bass.</strong> A 46-DoF model couples 48 fret contacts to four bridge pluck triggers and alternating fingerstyle actions.</li><li><strong>Drums and the earlier four-piece branch.</strong> The training record also includes a 49-DoF drum model and the earlier four-piece band stage before the final three-instrument stage.</li></ul>
+<h2>Final acceptance</h2>
+<p>The final three-instrument stage contains 139 dexterous control degrees of freedom and 565 scored notes. Piano passes with 97.0% and 97.8% hand hit rates and three wrong notes, violin passes with 96.8% on both hands and one wrong note, and electric bass reaches 100.0% on both hands with zero wrong notes. All musicians pass the strict per-hand gate.</p>
+<p>The Chinese section contains the complete source-grounded training notes, configurations, formulas, stage tables, engineering lessons, and source index supplied for this project.</p></div><div class="cn copy"><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">打开视频文件</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>《Call of Silence》Wuji Hand 2.2 机器人乐队训练技术全解</h1>
 <blockquote>
-<p><strong>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em>:</strong> Three bimanual <strong>Wuji Hand 2.2 + Dual Franka Panda</strong> robotic musicians (<strong>6 dexterous hands, 139 actuated dexterous DOFs</strong>) performing <em>Call of Silence</em> (69.2 s full-climax arrangement) together on one unified live concert stage across <strong>a 61-key hinged Grand Piano, a curved-bridge Bowed Concert Violin, and a 4-string Electric Bass</strong>. Every instrument runs <strong>100% real 200 Hz MuJoCo rigid-body contact physics</strong> trained via differentiable world-model BPTT with <strong>zero fake MIDI audio</strong> — every note is strictly triggered by real physical key depressions, coupled fret-and-bow strokes, and coupled fret-and-pluck contacts. All <strong>6 independent hands pass strict 200 Hz per-hand gates</strong> (<code>96.5%–100.0%</code> beat-synchronized recall within ±55 ms; Electric Bass <code>100.0% / 0 wrong notes</code>; Violin <code>96.8% / 1 wrong</code>; Piano <code>97.0%–97.8% / 3 wrong</code>).</p>
+<p>本文基于项目实际源码、启动脚本与 Vesta 训练日志整理，系统拆解《Call of Silence》（F# 小调、150.0 BPM、全长 69.20 s / 1385 控制步）从<strong>符号乐谱输入</strong>到<strong>显卡与算力调度</strong>、<strong>世界模型（World Model）训练</strong>、<strong>残差策略（Actor）与价值网络（Critic）BPTT 优化</strong>、<strong>分乐器可微物理奖励</strong>以及<strong>多阶段调优与 200 Hz 严格验收</strong>的全部工程细节。</p>
 </blockquote>
 <hr />
-<h2>一、多乐器统一控制策略架构（分层残差 + 跨乐器耦合接触）</h2>
-<p>相比单一钢琴演奏，多机跨乐器乐队合奏需要同时攻克 <strong>三类截然不同的刚体接触机理</strong> 与 <strong>毫秒级全乐队共享时间轴同步</strong>：</p>
-<pre><code class="language-mermaid">flowchart LR
-    A[&quot;多声部总谱\n(统一 0.05s 共享时间轴 · 69.2s)&quot;] --&gt; B1[&quot;三角钢琴 (46 DOF)\n61 键铰链击键 · Viterbi 十指 DP&quot;]
-    A --&gt; B2[&quot;拉弓小提琴 (47 DOF)\n40 指板按弦 + 弧形弓桥 4 弦拉弓&quot;]
-    A --&gt; B3[&quot;电贝斯 (46 DOF)\n48 品丝按弦 + 4 琴桥交替拨弦&quot;]
-    B1 --&gt; C[&quot;分层运动学先验 q_ref(t)\n+ 可微世界模型解析梯度策略 π(obs)&quot;]
-    B2 --&gt; C
-    B3 --&gt; C
-    C --&gt; D[&quot;100% 真实 MuJoCo 200 Hz 物理仿真\n0.005s × 10 子步 · 0.000 ms 跨机漂移&quot;]
-    D --&gt;|&quot;200 Hz 真实接触与耦合触发&quot;| E[&quot;多轨实录乐器声学混音\n(Yamaha C5 · 揉弦小提琴 · 均衡电贝斯)&quot;]
-    D --&gt;|&quot;双臂平滑 7-DOF 逆解&quot;| F[&quot;统一 3D 音乐厅三机对称舞台\n1920×1080 @ 30fps 动态聚光灯成片&quot;]
-</code></pre>
-<h3>1. 三角钢琴乐手（46 DOF · 61 键真实物理铰链钢琴）</h3>
-<ul>
-<li><strong>指法与运动学先验</strong>：采用 Viterbi 动态规划自动规划包含双手大拇指在内的十指指法，结合白键宽区避障与 4-DOF 解析雅可比逆解，将活跃指尖垂直精度校准至亚毫米级（<code>0.33 mm</code> 均值误差）。</li>
-<li><strong>抗滑擦闭环精修</strong>：在 <code>5.0 mm</code> 精细指尖接触建模、非对称杠杆代理奖励与连续帧间防滑擦守卫（<code>--sweep-guard</code>）基础上，引入难例时间窗过采样（<code>--hard-mining</code>），在全曲 368 个密集双声部音符上实现 <strong>左手 <code>97.0%</code>（卡拍 <code>96.5%</code>）、右手 <code>97.8%</code>（卡拍 <code>97.8%</code>）、200 Hz 错音仅 <code>3</code> 处</strong>。</li>
-</ul>
-<h3>2. 四弦拉弓音乐会小提琴乐手（47 DOF · 真实左手按弦 + 右手弧形运弓耦合）</h3>
-<ul>
-<li><strong>物理耦合建模</strong>：打破“把弦乐当键盘弹”的简化，真实建模 4 根弦（G3–E5）× 10 品共 <strong>40 个物理指板按弦触点</strong> 与 <strong>弧形弓桥 4 条临界阻尼拉弓弦轨</strong>；右手多出第 47 个主动自由度 <strong>手腕运弓偏航角（<code>r_wrist_yaw</code>）</strong>，持真实马尾琴弓完成上下弓交替与跨弦切换。</li>
-<li><strong>物理发声门控</strong>：仅当右手马尾琴弓物理切入目标弦轨超过触发阈值时才产生拉弓起音，且音高严格由该瞬时左手物理压住的最高品位决定（左手按错或慢半拍即直接记为错音）。最终实现 <strong>左手 <code>96.8%</code>、右手 <code>96.8%</code>、全曲 93 音仅 <code>1</code> 处错音</strong>，运弓平稳自然。</li>
-</ul>
-<h3>3. 四弦电贝斯乐手（46 DOF · 真实左手按品 + 右手食中指交替拨弦耦合）</h3>
-<ul>
-<li><strong>物理耦合建模</strong>：真实构建 4 弦（E1–G2）× 12 品共 <strong>48 个物理品丝触点</strong> 与 <strong>4 个琴桥拨弦机械触发器</strong>，左手按品与右手食/中指交替指弹（<code>fingerstyle</code>）必须毫秒级时空对齐。</li>
-<li><strong>低抖动平稳控制</strong>：结合平滑手腕正则化（将手腕加速度抖动压低 13× 以上）与有界残差控制，在全曲 104 个低音节拍音符上达成 <strong>左手 <code>100.0%</code>、右手 <code>100.0%</code>、200 Hz 零错音（<code>Wrong = 0</code>）</strong>，双 Franka Panda 机械臂法兰跟踪误差低至 <strong><code>1.9 mm</code></strong>。</li>
-</ul>
-<hr />
-<h2>二、训练、声学闭环与统一舞台呈现机制</h2>
-<ol>
-<li><strong>统一零漂移物理时钟</strong>：三台机器人共享精确的 <strong><code>0.005 s × 10 substeps = 0.050000 s</code></strong> 仿真时钟（200 Hz 物理步进 / 20 Hz 策略控制），全曲 69.20 秒内跨乐手节拍累计漂移为 <strong><code>0.000 ms</code></strong>。</li>
-<li><strong>可微世界模型解析梯度（Model-Based BPTT）</strong>：每台乐手均在并行真实 MuJoCo 环境中采集少量交互轨迹，拟合残差世界模型并在想象视界内结合 <strong>GPU 可微正运动学（<code>Wuji2DifferentiableFK</code>）</strong> 反向传播解析策略梯度，显著缩短高维灵巧手多接触任务的收敛周期。</li>
-<li><strong>100% 真物理 200 Hz 实录声学闭环</strong>：</li>
-<li><strong>钢琴声部</strong>：由 200 Hz 真实琴键位移与击键速度触发 Yamaha C5 实录三角钢琴采样，叠加按小节换踩的音乐会延音踏板建模与强弱句法动态（<code>RMS = 0.1571</code>）；</li>
-<li><strong>拉弓小提琴声部</strong>：由真实按弦+运弓耦合事件触发小提琴实录采样，加入自然弓压呼吸起音与 5.4 Hz 延迟揉弦，呈现宽广的抒情高潮弧线（<code>RMS = 0.1016</code>）；</li>
-<li><strong>电贝斯声部</strong>：由真实按品+拨弦耦合事件触发电贝斯实录采样，结合适度谐波泛音清晰度处理与均衡混音比例（<code>RMS = 0.1028</code>），在笔记本与耳机上清晰可辨且柔和托底，不喧宾夺主。</li>
-<li><strong>一体式三机对称音乐厅舞台</strong>：抛弃拼贴分屏，将三台 <strong>Wuji Hand 2.2 + 双 7 轴 Franka Panda</strong> 机器人对称置于同一座深胡桃木镜面反光舞台上（左前三角钢琴暖金光、中后电贝斯琥珀光、右前小提琴冰蓝光），配 200 Hz 物理触键驱动的实时聚光灯光束呼吸与电影级摇臂/推拉运镜，全屏无任何顶部 HUD 弹窗遮挡。</li>
-</ol>
-<hr />
-<h2>三、200 Hz 真实 MuJoCo 物理全曲实测成绩（三件套终极版）</h2>
-<blockquote>
-<p><strong>统一严格验收门禁</strong>：每位乐手每只手独立考核 <code>命中率 ≥ 95.0%</code>、<code>±55 ms 节拍同步率 ≥ 95.0%</code>、<code>200 Hz 真实音频错音 ≤ 3</code>（全员通过方记为 <code>ALL_PASS = True</code>）。</p>
-</blockquote>
+<h2>一、项目总览与两代阵容演进</h2>
+<p>整个《Call of Silence》机器人乐队在真实 <strong>MuJoCo 4.0.1（200 Hz 物理步进 / 20 Hz 策略控制）</strong> 环境下训练，先后产出两代全部通过严格 200 Hz 逐手门禁的完整阵容：</p>
 <table>
 <thead>
 <tr>
-<th>乐队成员</th>
-<th style="text-align: right;">主动灵巧自由度</th>
-<th>物理接触机理</th>
-<th style="text-align: right;">乐谱总音符</th>
-<th style="text-align: right;">左手命中 / 卡拍率</th>
-<th style="text-align: right;">右手命中 / 卡拍率</th>
-<th style="text-align: right;">200 Hz 错音</th>
-<th style="text-align: right;">双 Panda 臂法兰误差 / 步长</th>
-<th style="text-align: right;">混音实测 RMS</th>
-<th style="text-align: center;">门禁结果</th>
+<th style="text-align: left;">版本阶段</th>
+<th style="text-align: left;">完成时间</th>
+<th style="text-align: left;">阵容与入选权重</th>
+<th style="text-align: left;">核心升级</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>三角钢琴</strong>（Grand Piano）</td>
-<td style="text-align: right;"><code>46 DOF</code></td>
-<td>61 键铰链击键</td>
-<td style="text-align: right;"><code>368</code></td>
-<td style="text-align: right;"><strong><code>97.0% / 96.5%</code></strong></td>
-<td style="text-align: right;"><strong><code>97.8% / 97.8%</code></strong></td>
-<td style="text-align: right;"><strong><code>3</code></strong></td>
-<td style="text-align: right;"><code>18.5 mm</code> / <code>6.0°/帧</code></td>
-<td style="text-align: right;"><code>0.1571</code></td>
-<td style="text-align: center;"><strong>PASS</strong></td>
+<td style="text-align: left;"><strong>v1 四件套乐队版</strong><br>（<code>call_of_silence_band_concert.mp4</code>）</td>
+<td style="text-align: left;"><code>2026-11-29 23:19</code><br>– <code>11-30 05:21</code></td>
+<td style="text-align: left;"><strong>钢琴</strong> <code>piano_v4_laser2/best_goal.pt</code><br><strong>弦乐键盘</strong> <code>strings_v4_fast2/best_goal.pt</code><br><strong>电贝斯</strong> <code>bass_s3/best_clean.pt</code><br><strong>架子鼓</strong> <code>drums_s1/best_clean.pt</code></td>
+<td style="text-align: left;">首版全员通过 200 Hz 逐手门禁（每手命中 ≥95%、±55 ms 卡拍 ≥95%、200 Hz 错音 ≤3）</td>
 </tr>
 <tr>
-<td><strong>拉弓小提琴</strong>（Bowed Violin）</td>
-<td style="text-align: right;"><code>47 DOF</code></td>
-<td>40 指板按弦 + 4 弧形弓轨耦合</td>
-<td style="text-align: right;"><code>93</code></td>
-<td style="text-align: right;"><strong><code>96.8% / 96.8%</code></strong></td>
-<td style="text-align: right;"><strong><code>96.8% / 96.8%</code></strong></td>
-<td style="text-align: right;"><strong><code>1</code></strong></td>
-<td style="text-align: right;"><code>17.0 mm</code> / <code>9.9°/帧</code></td>
-<td style="text-align: right;"><code>0.1016</code></td>
-<td style="text-align: center;"><strong>PASS</strong></td>
-</tr>
-<tr>
-<td><strong>电贝斯</strong>（Electric Bass）</td>
-<td style="text-align: right;"><code>46 DOF</code></td>
-<td>48 品丝按弦 + 4 琴桥拨弦耦合</td>
-<td style="text-align: right;"><code>104</code></td>
-<td style="text-align: right;"><strong><code>100.0% / 100.0%</code></strong></td>
-<td style="text-align: right;"><strong><code>100.0% / 100.0%</code></strong></td>
-<td style="text-align: right;"><strong><code>0</code></strong></td>
-<td style="text-align: right;"><strong><code>1.9 mm</code></strong> / <code>8.1°/帧</code></td>
-<td style="text-align: right;"><code>0.1028</code></td>
-<td style="text-align: center;"><strong>PASS</strong></td>
-</tr>
-<tr>
-<td><strong>三件套合奏总计</strong></td>
-<td style="text-align: right;"><strong><code>139 DOF</code> (+42 臂)</strong></td>
-<td><strong>全流程 200 Hz 真实刚体接触</strong></td>
-<td style="text-align: right;"><strong><code>565</code></strong></td>
-<td style="text-align: right;"><strong><code>96.8%–100.0%</code></strong></td>
-<td style="text-align: right;"><strong><code>96.8%–100.0%</code></strong></td>
-<td style="text-align: right;"><strong><code>4</code></strong></td>
-<td style="text-align: right;"><strong>零翻转平滑对接</strong></td>
-<td style="text-align: right;"><strong>均衡三声部</strong></td>
-<td style="text-align: center;"><strong><code>ALL_PASS</code></strong></td>
+<td style="text-align: left;"><strong>v2 / v5 升级三件套终版</strong><br>（<code>call_of_silence_live_stage.mp4</code>）</td>
+<td style="text-align: left;"><code>2026-11-30 12:40</code><br>– <code>11-30 19:06</code></td>
+<td style="text-align: left;"><strong>钢琴</strong> <code>piano_v4_laser2/best_goal.pt</code><br><strong>拉弓小提琴</strong> <code>violin_s10_clean</code>（替换键盘弦乐）<br><strong>低抖动电贝斯</strong> <code>bass_s7_calm</code>（手腕抖动降 &gt;13×，零错音）<br><em>(另完成低抖动架子鼓 <code>drums_s2_calm</code>，终版三件套室内乐舞台移除鼓组)</em></td>
+<td style="text-align: left;">用 47 DOF 真实按弦+弧形琴桥运弓小提琴取代合成弦乐键；消除贝斯/鼓手高频抖动；统一音乐厅三机舞台直出</td>
 </tr>
 </tbody>
 </table>
-<h3>核心交付产物索引</h3>
+<h3>端到端训练闭环架构</h3>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;符号乐谱输入&lt;br/&gt;(69小节 F#m 原谱 JSON)&quot;] --&gt; B[&quot;统一时钟编配与分轨&lt;br/&gt;(150 BPM / 20 Hz / 1385步)&quot;]
+    B --&gt; C[&quot;自动指法/品位/弓法规划&lt;br/&gt;+ MuJoCo 解析雅可比 IK&quot;]
+    C --&gt; D[&quot;纯运动学参考轨迹 q_ref(t)&lt;br/&gt;(无动捕, 几秒生成)&quot;]
+    D --&gt; E[&quot;CPU 多线程并行 MuJoCo&lt;br/&gt;(200 Hz 物理 / 10 substeps)&quot;]
+    E --&gt;|&quot;真实状态转移 (s_t, a_t, s_{t+1})&quot;| F[&quot;GPU ReplayBuffer&lt;br/&gt;(在线滑动缓存)&quot;]
+    F --&gt;|&quot;wm_batch=1024 × wm_window步&quot;| G[&quot;World Model 训练&lt;br/&gt;(多步自回归开环 MSE)&quot;]
+    F --&gt;|&quot;policy_batch=2048 起点&quot;| H[&quot;Actor-Critic BPTT 想象训练&lt;br/&gt;(展开 H=10~12 步)&quot;]
+    G --&gt;|&quot;冻结 WM 权重, 传解析梯度&quot;| H
+    H --&gt;|&quot;可微 FK + 物理接触代理奖励&quot;| I[&quot;Residual Actor π_θ&lt;br/&gt;(输出有界残差 Δa)&quot;]
+    I --&gt;|&quot;加噪动作探索&quot;| E
+    I --&gt;|&quot;定期 200 Hz 全曲确定性评测&quot;| J[&quot;200 Hz 逐手门禁审计&lt;br/&gt;&amp; 难例帧 Hard-Mining&quot;]
+    J --&gt;|&quot;错音/漏音前 8~16 步过采样&quot;| E
+</code></pre>
+<hr />
+<h2>二、训练硬件、显卡占用与算力调度细节</h2>
+<h3>2.1 实际训练服务器与软件栈</h3>
+<p>根据实机探针日志（asset_report.txt、band_smoke.txt），全部训练运行于 Vesta 共享计算节点：</p>
 <ul>
-<li><strong>1080p 完整成片</strong>：call_of_silence_live_stage.mp4（<code>35,166,902</code> 字节 · <code>1920×1080 @ 30fps</code> H.264 CRF 19 + 256 kbps 200 Hz 实况音轨 · SHA-256 <code>9abb7ec3654a968fdbe95234bfc8bfc9c41f37503a43e986f5a33b0850997e09</code>）</li>
-<li><strong>200 Hz 实况音频</strong>：call_of_silence_live_stage.real_mujoco_200hz.mp3</li>
-<li><strong>舞台 8 帧总览图</strong>：call_of_silence_live_stage_strip.png</li>
-<li><strong>200 Hz 审计报告</strong>：audit_cos_v5_trio.json</li>
+<li><strong>GPU 规格</strong>：8× <strong>NVIDIA H200 SXM</strong>（单卡 <strong>143,771 MiB ≈ 141 GB HBM3e</strong>，显存带宽 <code>4.8 TB/s</code>，BF16 稠密 Tensor Core 算力 <code>989 TFLOPS</code>）。</li>
+<li><strong>卡位隔离策略</strong>：节点为多人共享，GPU 0 / 1 / 2 长期被同机其他视觉训练与占卡进程高占用；本项目所有训练与渲染任务均严格调度在 <strong>GPU 3、5、6、7</strong>（通过 <code>CUDA_VISIBLE_DEVICES</code> 显式绑定，互不干扰）。</li>
+<li><strong>软件栈</strong>：<code>PyTorch 2.10.0a0 (nv26.01)</code>、<code>MuJoCo 4.0.1</code>、<code>CUDA</code> + <code>torch.compile(mode="default")</code>（钢琴/弦乐显式开启 <code>--compile</code>，编译 <code>_world_model_loss</code> 与 <code>_imagine_step</code> 两个热路径）。</li>
+<li><strong>混合精度策略</strong>：<code>TF32</code> 开启；所有 MLP 矩阵乘使用 <code>torch.autocast("cuda", dtype=torch.bfloat16)</code>；但<strong>模型权重、优化器状态、<code>RunningNorm</code> 统计量、状态积分、可微正运动学（FK）及解析奖励全部保持 FP32</strong>，防止多步展开时精度漂移与梯度下溢。</li>
+</ul>
+<h3>2.2 参数量、显存占用与 CPU/GPU 混合瓶颈</h3>
+<p>我们这套纯状态空间 SuperMimic 模型<strong>显存占用极低</strong>，并不是显存密集型任务：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">乐手类型</th>
+<th style="text-align: left;">World Model 结构</th>
+<th style="text-align: left;">Actor 结构</th>
+<th style="text-align: left;">Critic 结构</th>
+<th style="text-align: right;">总参数量</th>
+<th style="text-align: right;">FP32 权重+Adam</th>
+<th style="text-align: right;">实测单进程总显存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>钢琴 / 弦乐键盘</strong></td>
+<td style="text-align: left;"><code>138 → 5×1536 (LN+SiLU) → 92</code></td>
+<td style="text-align: left;"><code>588 → 1024-512-256 → 46</code></td>
+<td style="text-align: left;"><code>588 → 512-256 → 1</code></td>
+<td style="text-align: right;"><strong>~11.46 M</strong></td>
+<td style="text-align: right;">~183 MB</td>
+<td style="text-align: right;"><strong>~1.8 – 3.5 GB</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>电贝斯</strong></td>
+<td style="text-align: left;"><code>138 → 4×1024 (LN+SiLU) → 92</code></td>
+<td style="text-align: left;"><code>646 → 768-384-256 → 46</code></td>
+<td style="text-align: left;"><code>646 → 512-256 → 1</code></td>
+<td style="text-align: right;"><strong>~4.74 M</strong></td>
+<td style="text-align: right;">~76 MB</td>
+<td style="text-align: right;"><strong>~1.5 – 2.5 GB</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>架子鼓</strong></td>
+<td style="text-align: left;"><code>147 → 4×1024 (LN+SiLU) → 98</code></td>
+<td style="text-align: left;"><code>309 → 768-384-256 → 49</code></td>
+<td style="text-align: left;"><code>309 → 512-256 → 1</code></td>
+<td style="text-align: right;"><strong>~4.32 M</strong></td>
+<td style="text-align: right;">~69 MB</td>
+<td style="text-align: right;"><strong>~1.5 – 2.5 GB</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>拉弓小提琴</strong></td>
+<td style="text-align: left;"><code>141 → 4×1024 (LN+SiLU) → 94</code></td>
+<td style="text-align: left;"><code>595 → 768-384-256 → 47</code></td>
+<td style="text-align: left;"><code>595 → 512-256 → 1</code></td>
+<td style="text-align: right;"><strong>~4.69 M</strong></td>
+<td style="text-align: right;">~75 MB</td>
+<td style="text-align: right;"><strong>~1.5 – 2.5 GB</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>CPU 多线程采样才是实测关键瓶颈之一</strong>：每一轮训练都要在 CPU 侧用 <code>ThreadPoolExecutor</code> 驱动并行真实 MuJoCo 实例步进 <code>collect_steps = 4</code> 步（每步 10 个 0.005 s 物理子步 = 40 次刚体碰撞求解），并周期性执行整曲 1385 步（13,850 物理子步）确定性 200 Hz 评测。
+- 在早期 <code>v1–v3</code> 阶段，单任务开了 <code>--num-envs 64 --num-workers 24</code>（多卡并行时 CPU 争抢明显）；
+- 在 <code>v4</code> 冲刺与 <code>laser</code> 精调阶段，主动把并行环境降到 <strong><code>--num-envs 20 --num-workers 20</code></strong>（<code>v4_fast</code>）和 <strong><code>--num-envs 16 --num-workers 16</code></strong>（<code>laser1/laser2</code>），配合 <code>OMP_NUM_THREADS=4</code> 限制底层线程膨胀，既减少了多任务 CPU 抢核，又让每次 10–15 轮高频评测反应更快。</p>
+</blockquote>
+<h3>2.3 RTX 4090 vs H200 训练差异速览</h3>
+<ul>
+<li><strong>显存</strong>：单进程仅 2–3.5 GB，24 GB 显存的 <strong>RTX 4090 完全不会 OOM</strong>，单卡显存甚至可并行放 4–6 个乐手。</li>
+<li><strong>单任务速度</strong>：纯 GPU 的 BF16 MLP 计算 H200 比 4090 实测约快 <strong>2×–3.5×</strong>；但由于 CPU MuJoCo 采样与 200 Hz 评测占了相当比例，若 4090 搭配高频桌面 CPU（≥16 核），<strong>单个乐手的端到端耗时通常仅比 H200 慢 1.3×–2.2×</strong>。</li>
+<li><strong>核心差距在多卡多核并发</strong>：本次《Call of Silence》之所以能在几小时内跑完多乐手 + 多超参消融分支（例如同时在 GPU 3/5/6 上并行跑 <code>v4_fast2</code>、<code>laser1</code>、<code>laser2</code> 或并行跑 <code>violin + bass + drums</code>），靠的是 <strong>8×H200 节点的多卡 + 百核 CPU 吞吐</strong>，而不是单卡显存容量。</li>
+<li><strong>最终精度</strong>：4090（Ada）与 H200（Hopper）均原生支持 BF16/TF32，且核心积分/奖励在 FP32，<strong>训练效果与 F1 无本质差异</strong>。</li>
+</ul>
+<hr />
+<h2>三、乐谱切分、五类乐手物理空间与 <code>q_ref</code> 自动生成</h2>
+<h3>3.1 统一零漂移物理时钟</h3>
+<p>所有乐手共享精确一致的时间轴，确保合奏全程零漂移：
+- <strong>原曲节拍</strong>：<code>150.0 BPM</code> → 1 拍 = <code>0.400 s</code> = 精确 <code>8</code> 个控制步；1 个八分音符 = <code>0.200 s</code> = 精确 <code>4</code> 个控制步；前奏留 <code>0.800 s</code>（16 步）静止准备姿态。
+- <strong>仿真步长</strong>：MuJoCo 物理步长 <code>dt = 0.005 s</code>（<strong>200 Hz</strong>），策略每 <code>10</code> 个子步更新一次控制目标 → <code>control_dt = 0.050000 s</code>（<strong>20 Hz</strong>）。
+- <strong>全曲帧数</strong>：<code>69.20 s</code> = 精确 <strong><code>1385</code> 个控制帧</strong>（<code>13,850</code> 个 200 Hz 物理子步），跨乐手累计时钟漂移为 <strong><code>0.000 ms</code></strong>。</p>
+<h3>3.2 五类乐手状态、动作、观测与残差权限对照</h3>
+<p>所有乐手均采用 <strong>Wuji Hand 2.2 双灵巧手（每只手 20 个主动关节，共 40 DOF）+ 手腕基座平移/姿态自由度</strong>（渲染阶段再将手腕轨迹通过平滑 7-DOF IK 挂载到双 Franka Panda 机械臂）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">乐手</th>
+<th style="text-align: center;">物理模型 (<code>nq / nu</code>)</th>
+<th style="text-align: center;">主动 DOF (<code>N_ACT</code>)</th>
+<th style="text-align: center;">状态维 <code>state_dim</code></th>
+<th style="text-align: center;">WM 输入维 <code>input_dim</code></th>
+<th style="text-align: center;">观测维 <code>obs_dim</code></th>
+<th style="text-align: center;">前瞻窗口 <code>LOOKAHEAD</code></th>
+<th style="text-align: left;">物理接触机理</th>
+<th style="text-align: left;">残差幅度 <code>RES_SCALE</code>（腕部 / 手指）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>钢琴</strong></td>
+<td style="text-align: center;"><code>107 / 46</code></td>
+<td style="text-align: center;"><strong>46</strong>（双腕 6 + 双手 40）</td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">138</td>
+<td style="text-align: center;"><strong>588</strong></td>
+<td style="text-align: center;">6 步（0.25 s）</td>
+<td style="text-align: left;">61 键铰链击键（白 10 mm / 黑 8 mm，≥72% 行程触发）</td>
+<td style="text-align: left;">腕 <code>[14, 10, 7] mm</code><br>指 <code>0.42 rad</code> (<code>×res_scale_mult</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>弦乐键盘</strong></td>
+<td style="text-align: center;"><code>107 / 46</code></td>
+<td style="text-align: center;"><strong>46</strong>（同钢琴物理）</td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">138</td>
+<td style="text-align: center;"><strong>588</strong></td>
+<td style="text-align: center;">6 步（0.25 s）</td>
+<td style="text-align: left;">61 键铰链击键（多声部和弦映射小提琴/大提琴/弦乐铺底）</td>
+<td style="text-align: left;">同钢琴（v3 为 <code>×1.45</code>，v4 为 <code>×1.0</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>拉弓小提琴</strong></td>
+<td style="text-align: center;">专属小提琴 XML</td>
+<td style="text-align: center;"><strong>47</strong>（左腕 3 + 右腕 4 含 roll + 双手 40）</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">141</td>
+<td style="text-align: center;"><strong>595</strong></td>
+<td style="text-align: center;">8 步（0.40 s = 1 拍）</td>
+<td style="text-align: left;">左手 40 指板按弦点（4 弦×10 品）+ 右手 4 弦弧形琴桥弓毛接触耦合</td>
+<td style="text-align: left;">左腕 <code>8 mm</code>，右腕 <code>[5,8,6] mm + 0.025 rad</code><br>左指 <code>0.08 rad</code>，右握弓 <code>0.02 rad</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>电贝斯</strong></td>
+<td style="text-align: center;"><code>98 / 46</code></td>
+<td style="text-align: center;"><strong>46</strong>（双腕 6 + 双手 40）</td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">138</td>
+<td style="text-align: center;"><strong>646</strong></td>
+<td style="text-align: center;">8 步（0.40 s = 1 拍）</td>
+<td style="text-align: left;">左手 48 品丝触点（4 弦×12 品）+ 右手 4 琴桥拨弦触发器耦合</td>
+<td style="text-align: left;">双腕 <code>10 mm</code><br>双手手指 <code>0.12 rad</code>（calm 版）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>架子鼓</strong></td>
+<td style="text-align: center;"><code>57 / 49</code></td>
+<td style="text-align: center;"><strong>49</strong>（双腕各 4 轴含 pitch + 双手 40 + 1 底鼓踏板）</td>
+<td style="text-align: center;">98</td>
+<td style="text-align: center;">147</td>
+<td style="text-align: center;"><strong>309</strong></td>
+<td style="text-align: center;">8 步（0.40 s = 1 拍）</td>
+<td style="text-align: left;">7 个上层鼓/镲物理击打面 + 1 个脚踩底鼓锤铰链</td>
+<td style="text-align: left;">双腕微幅位置/俯仰 + 握槌微调 + 底鼓 <code>0.15 rad</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>可微正运动学（<code>Wuji2DifferentiableFK</code>）与 MuJoCo 原生 C 引擎实测最大指尖/鼓槌位置偏差仅 <strong><code>2.04e-8 m</code> – <code>4.81e-8 m</code></strong>（亚纳米级数值一致），确保了 GPU 上反传的解析几何梯度与真实物理接触高度对齐。</p>
+</blockquote>
+<h3>3.3 自动运动学参考轨迹 <code>q_ref(t)</code> 与 v4 关键物理修复</h3>
+<p>拿到乐谱后，不依赖真人动捕，程序在几秒内自动生成全曲参考轨迹 <code>q_ref(T, N_ACT)</code>：
+1. <strong>指法/演奏法规划</strong>：钢琴/弦乐通过动态规划（DP）分配 10 指（midi_score.py），贝斯规划最小换把品位与食/中指交替拨弦，小提琴规划 4 弦指板按位与上下弓切换，架子鼓规划左右手鼓棒交替。
+2. <strong>解析雅可比 IK 求解</strong>：基于 MuJoCo <code>mj_jacSite</code> 逐帧求解 10 指尖或弓毛/鼓槌目标位姿（kinematic_ref.py），生成无抖动、手腕平稳的理想几何轨迹 <code>q_ref</code>。
+3. <strong>为何不能只用 <code>q_ref</code> 开环驱动？</strong> 真实物理中存在琴键弹簧阻力、碰撞反弹、相邻黑键刮擦、执行器 PD 延迟。实测未训练的零残差开环基准在贝斯上 <strong>F1 = 0.000</strong>、架子鼓 <strong>F1 = 0.388</strong>、钢琴和弦也会大量漏音/误触；必须通过后续的 <strong>World Model + Residual Policy</strong> 学出动力学补偿。
+4. <strong>v4 的核心 IK 修复</strong>：在 v3 阶段发现钢琴和弦乐左/右手节拍同步卡在 ~90–94%，根因是早期 <code>q_ref</code> 的腕高偏高、大拇指在白键与黑键切换时几何余量不够。<code>v4</code> 将标定腕高锁定在 <code>wz = -0.045 m</code>，加入大拇指预扩张 <code>wy</code> 偏移，将活动指尖 IK 误差压至 <strong>XY 均值 <code>4.38 mm</code>、Z 均值 <code>0.33 mm</code></strong>，随后 <code>v4_fast</code> 仅跑 75–90 轮（4 分钟）就把卡拍滞后彻底清零、双手同步直接拉上 98–99%。</p>
+<hr />
+<h2>四、世界模型（World Model）训练全细节</h2>
+<p>核心实现位于 <code>src/supermimic_core.py</code>（本地源码参考），所有五位乐手共用这套统一算法引擎，仅按乐器自由度配置网络宽度与窗口长度。</p>
+<h3>4.1 严格马尔可夫输入与残差动力学建模</h3>
+<p>世界模型学习单步物理状态转移 $\hat{s}<em>{t+1} = f</em>\psi(s_t, a_t, c_t)$，其中状态 $s_t = (q_t, \dot{q}<em>t) \in \mathbb{R}^{2 N</em>{\text{act}}}$。其关键工程设计如下：</p>
+<ol>
+<li><strong>输入为“绝对有效控制量”而非相对残差</strong>（保证严格马尔可夫性）：
+   $$\text{ctrl_eff}<em>t = \text{clip}!\Big(q</em>{\text{ref}}(t+1) + \text{RES_SCALE} \odot a_t,\; q_{\text{lo}},\; q_{\text{hi}}\Big)$$
+   喂入世界模型的特征向量为 $x_t = [s_t,\; \text{ctrl_eff}<em>t] \in \mathbb{R}^{3 N</em>{\text{act}}}$。之所以先合成绝对 <code>ctrl_eff</code>（且对齐 $t+1$ 时刻参考帧，与 MuJoCo 在 $[t, t+1]$ 内实际施加的 <code>d.ctrl</code> 完全一致），是因为同一组 $(q_t, \dot{q}_t, \text{ctrl_eff}_t)$ 对应的物理响应与当前是第几秒完全无关，大幅降低了世界模型的拟合难度。</li>
+<li><strong>输入/输出在线归一化（<code>RunningNorm</code>）</strong>：</li>
+<li>使用并行 Welford 算法在 FP32 中在线维护 <code>in_norm</code>（输入特征）与 <code>out_norm</code>（状态增量 $\Delta s = s_{t+1} - s_t$）的均值与方差（<code>max_count = 2e8</code>，<code>in_norm.eps = 1e-2</code>，<code>out_norm.eps = 1e-4</code>）。</li>
+<li><strong>残差增量预测与零初始化</strong>：</li>
+<li>架构：<code>Linear → LayerNorm → SiLU</code> 堆叠（钢琴/弦乐 <strong>5 层 × 1536</strong>；贝斯/鼓/小提琴 <strong>4 层 × 1024</strong>）→ 末层 <code>Linear</code> 输出归一化增量 $\hat{\delta}_t$。</li>
+<li><strong>末层权重与偏置全零初始化</strong>：训练初始时 $\Delta s = 0$，保证开局想象滚动不会爆炸。</li>
+<li>反归一化与物理限幅积分：
+     $$\Delta s_t = \hat{\delta}<em>t \odot \sigma</em>{\text{out}} + \mu_{\text{out}}$$
+     $$\hat{q}<em>{t+1} = \text{clip}(q_t + \Delta q_t,\; q</em>{\text{lo}} - 0.02,\; q_{\text{hi}} + 0.02), \quad \hat{\dot{q}}_{t+1} = \text{clip}(\dot{q}_t + \Delta \dot{q}_t,\; -25.0,\; 25.0)$$</li>
+</ol>
+<h3>4.2 多步开环自回归滚动损失（Multi-Step Window Loss）</h3>
+<p>单步预测准不代表长视界 BPTT 想象稳。SuperMimic 训练世界模型的核心不是单步回归，而是<strong>多步开环自回归窗口损失</strong>：</p>
+<ul>
+<li>每次更新从 GPU <code>ReplayBuffer</code> 中随机抽取 <strong><code>wm_batch = 1024</code></strong> 条连续轨迹片段，窗口长度 <strong><code>wm_window = 8</code> 步</strong>（钢琴/弦乐，0.40 s）或 <strong><code>wm_window = 6</code> 步</strong>（贝斯/鼓/小提琴，0.30 s），并用 <code>mask</code> 自动屏蔽跨越 episode 重置边界的无效步。</li>
+<li>从窗口起点真实状态 $\hat{s}<em>0 = s_0$ 出发，在 $k = 0, \dots, W-1$ 步中<strong>不断把上一步自己的预测状态 $\hat{s}_k$ 喂回下一步</strong>，施加真实动作序列 $a_k$ 得到 $\hat{s}</em>{k+1} = \text{WM}(\hat{s}<em>k, a_k, c_k)$：
+  $$\mathcal{L}</em>{\text{WM}}(\psi) = \frac{1}{B_{\text{wm}}} \sum_{b=1}^{B_{\text{wm}}} \sum_{k=0}^{W-1} m_{b,k} \cdot \frac{1}{D_s} \left| \frac{\hat{s}<em>{b,k+1} - s^{\text{real}}</em>{b,k+1}}{\max(\sigma_{\text{out}},\; \text{error_floor})} \right|_2^2$$</li>
+<li><strong>误差下界保护 <code>error_floor</code></strong>：为每个关节位置/速度设置最小归一化分母（例如贝斯腕位 <code>0.002 m</code>、指角 <code>0.025 rad</code>、腕速 <code>0.02 m/s</code>、指速 <code>0.25 rad/s</code>），防止极少运动的关节因 $\sigma_{\text{out}} \approx 0$ 而垄断整个梯度。</li>
+<li>日志中每 25 轮打印的 <code>wm = wm_step_loss / wm_last_error</code>，分别代表窗口内所有有效步的平均归一化 MSE 与第 $W$ 步（最远端）的累计误差；精调后期钢琴/弦乐可压至 <strong><code>0.002–0.008</code></strong>（亚毫米级动力学保真度）。</li>
+</ul>
+<h3>4.3 预热（Warmup）、在线采训配比与难例挖掘（Hard-Mining）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">机制</th>
+<th style="text-align: left;">钢琴 / 弦乐配置</th>
+<th style="text-align: left;">贝斯 / 鼓 / 小提琴配置</th>
+<th style="text-align: left;">工程作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ReplayBuffer 容量</strong></td>
+<td style="text-align: left;"><code>4000 × num_envs</code> 行（全驻留 GPU）</td>
+<td style="text-align: left;"><code>3000 × num_envs</code> 行（全驻留 GPU）</td>
+<td style="text-align: left;">滑动覆盖旧策略数据，保持世界模型贴合当前策略分布</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Warmup 采样</strong></td>
+<td style="text-align: left;"><code>80</code> 步（首阶段随机动作 <code>N(0, 0.45)</code>）；续训 <code>35–160</code> 步（用加载策略加噪）</td>
+<td style="text-align: left;"><code>60</code> 步（首阶段随机动作 <code>N(0, 0.25)</code>）</td>
+<td style="text-align: left;">避免冷启动空缓存或续训时世界模型与新超参不匹配</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Warmup WM 预训</strong></td>
+<td style="text-align: left;"><code>200</code> 次纯 WM 更新（精调期 <code>80–100</code> 次）</td>
+<td style="text-align: left;"><code>160</code> 次纯 WM 更新</td>
+<td style="text-align: left;">先把物理动力学训稳，再放开策略反传梯度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主循环采/训配比</strong></td>
+<td style="text-align: left;">每 iter：采 <code>4</code> 步真实 MuJoCo → <strong>4 次 WM 更新</strong> → <strong>2 次 Policy/Critic 更新</strong></td>
+<td style="text-align: left;">同左（<code>4 : 4 : 2</code>）</td>
+<td style="text-align: left;">2:1 的 WM/Policy 更新比保证策略永远走在准确的局部动力学模型上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>难例过采样（Hard-Mining）</strong></td>
+<td style="text-align: left;">开启 <code>--hard-mining</code>：每次 200 Hz 评测收集漏音/迟到/错音帧，按 <strong>3× 权重</strong>把重置点钉在错误前 <code>8</code> 步与 <code>16</code> 步</td>
+<td style="text-align: left;">贝斯 78% 概率采样主高潮段（260–1250 帧），最高 50% 概率聚焦难例帧</td>
+<td style="text-align: left;">让世界模型与策略把宝贵的真实仿真采样集中在最容易刮擦/漏音的棘手乐句</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>优化器与梯度保护</strong></td>
+<td style="text-align: left;">Adam + Cosine LR + <code>clip_grad_norm_(1.0)</code> + <code>isfinite</code> 检查</td>
+<td style="text-align: left;">同左</td>
+<td style="text-align: left;">防止极端接触碰撞样本引起权重发散</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、策略（Actor）与价值网络（Critic）训练全细节</h2>
+<h3>5.1 残差策略（Residual Actor）与观测构造</h3>
+<ul>
+<li><strong>Actor 网络</strong>：<code>obs_norm</code>（在线 Welford 归一化）→ 全连接 MLP（钢琴/弦乐 <code>1024-512-256</code>，贝斯/鼓/小提琴 <code>768-384-256</code>，<code>ELU</code> 激活，无 LayerNorm）→ <code>tanh</code> 输出归一化残差 $a_t \in [-1, 1]^{N_{\text{act}}}$。</li>
+<li><strong>极小末层初始化</strong>：末层权重乘以 <strong><code>0.01</code></strong>、偏置清零，使第 0 轮策略输出近乎零残差（贴着 <code>q_ref</code> 稳起步，避免开局乱甩手打坏缓冲区分布）。</li>
+<li><strong>完整观测向量组成</strong>（以钢琴/弦乐 588 维为例）：</li>
+<li>当前物理关节位置 $q_t$（46）与缩放速度 $0.1\dot{q}_t$（46）；</li>
+<li>当前 10 指尖 3D 世界坐标 <code>tips</code>（30，由 <code>Wuji2DifferentiableFK</code> 算出）；</li>
+<li>上一帧动作 <code>prev_action</code>（46，利于网络输出平滑连续的残差）；</li>
+<li><strong>未来 6 步（0.00 s – +0.25 s）乐谱前瞻</strong>：每步 10 指的 <code>[是否激活, 目标相对指尖的 dx, dy, dz]</code>（240 维）+ 双腕相对参考 X 偏移（12 维）；</li>
+<li>当前与下一帧 61 键二值目标向量 <code>goal_now, goal_next</code>（122 维）；</li>
+<li>下一帧参考偏差 $q_{\text{ref}}(t+1) - q_t$（46 维）。</li>
+<li><strong>探索噪声退火</strong>：采集真实 MuJoCo 数据时给动作叠加高斯噪声并截断到 <code>[-1, 1]</code>，标准差随进度从 <code>noise_start</code> 线性退火至 <code>noise_end</code>（从零训练 <code>0.20 → 0.03</code>，末期精调降至 <code>0.015 → 0.002</code>）；确定性评测与最终成片时噪声严格为 <code>0</code>。</li>
+</ul>
+<h3>5.2 Model-Based BPTT 想象轨迹优化与 TD($\lambda$) Critic</h3>
+<p>与传统 PPO/SAC 靠随机策略梯度（REINFORCE）摸索高维 46–49 DOF 空间不同，SuperMimic 利用已学会的可微世界模型直接做 <strong>短视界解析梯度反传（Short-Horizon Actor-Critic BPTT）</strong>：</p>
+<ol>
+<li><strong>批量起点采样</strong>：每次 <code>update_policy</code> 从 <code>ReplayBuffer</code> 采 <strong><code>policy_batch = 2048</code></strong> 个状态起点（其中 <code>reset_start_fraction = 5%</code> 强制取自重置起点，保证初始态不失真）。</li>
+<li><strong>冻结世界模型与 Critic 展开想象</strong>：用 <code>_fixed_parameters(wm, critic)</code> 冻结其参数梯度（但保留输入对输出的梯度链！），在世界模型中闭环展开 <strong><code>H = horizon</code> 步</strong>（钢琴/弦乐 <strong>12 步 = 0.60 s</strong>；贝斯/鼓/小提琴 <strong>10 步 = 0.50 s</strong>）：</li>
+<li>每步由当前策略出动作 $a_k = \pi_\theta(o_k)$ → 世界模型推进一步 $\hat{s}<em>{k+1} = \text{WM}(\hat{s}_k, a_k, c_k)$ → <strong>仅做一次可微 FK</strong> 同时计算解析奖励 $r_k$ 与下一步观测 $o</em>{k+1}$ → 减去动作越界软惩罚 $0.01 \cdot \text{mean}(\text{ReLU}(|a_k| - 0.92)^2)$。</li>
+<li><strong>Actor 目标函数与双重梯度裁剪</strong>：
+   $$\mathcal{L}<em>{\text{Actor}}(\theta) = -\frac{1}{B</em>\pi} \sum_{b=1}^{B_\pi} \left[ \sum_{k=0}^{H-1} \gamma^k \, \text{alive}<em>{b,k} \, r</em>{b,k} + \gamma^H \, \text{alive}<em>{b,H} \, V</em>\phi(o_{b,H}) \right], \quad \gamma = 0.99$$
+   反向传播后依次执行：</li>
+<li>全局梯度范数裁剪：<code>clip_grad_norm_(policy, 1.0)</code></li>
+<li><strong>逐元素梯度值裁剪：<code>clip_grad_value_(policy, 0.1)</code></strong>（BPTT 穿过 12 层动力学 + FK 极易在接触突变点产生尖峰梯度，逐值裁剪至 <code>0.1</code> 是稳定收敛的关键）。</li>
+<li><strong>TD($\lambda$) Critic 更新</strong>：</li>
+<li>将刚才想象得到的 $H$ 步奖励与价值估计做 <code>detach</code>，更新 <code>critic.norm</code>，并反向递推计算 $\lambda$-return（$\gamma = 0.99,\ \lambda = 0.95$）：
+     $$G_k^\lambda = r_k + \gamma (1 - d_k)\big[(1 - \lambda) V_\phi(o_{k+1}) + \lambda G_{k+1}^\lambda\big]$$</li>
+<li>对展开收集的全部有效 <code>(o_k, G_k^λ)</code> 样本执行 <strong><code>critic_epochs = 4</code> × <code>critic_minibatches = 4</code> = 16 次小批量加权 MSE 更新</strong>（<code>clip_grad_norm_(1.0)</code>）。</li>
+<li><strong>学习率调度</strong>：World Model、Actor、Critic 共享同一个 Cosine 退火调度器：
+   $$\text{lr}(t) = \text{lr}<em>{\min} + \frac{1}{2}(\text{lr}</em>{\max} - \text{lr}_{\min})\Big(1 + \cos(\pi \cdot \text{progress})\Big)$$</li>
+</ol>
+<h3>5.3 核心技术：各乐手可微物理接触代理与解析奖励设计</h3>
+<p>解析奖励直接决定 BPTT 梯度把手指推向哪里，是本项目从“能弹”打磨到“200 Hz 极低错音 + 高卡拍率 + 优雅手型”的核心所在：</p>
+<h4>A. 钢琴 &amp; 弦乐键盘（<code>Wuji2PianoMDP</code>，<code>--mimic-ref --surrogate-mode lever --sweep-guard</code>）</h4>
+<ol>
+<li><strong>非对称杠杆压键代理（Asymmetric Lever Surrogate）</strong>：</li>
+<li>根据真实琴键铰链几何，计算每根指尖球底在力臂 $(-t_y)$ 处产生的等效压键行程比例：
+     $$\hat{f} = \frac{z_{\text{key_top}} - (z_{\text{tip}} - 0.0007)}{\text{clip}(-t_y,\; 0.035,\; L_{\text{key}}) \cdot \theta_{\max}}$$</li>
+<li><strong>非对称双阈值设计</strong>（对齐真实 MuJoCo <code>KEY_ACT_FRAC = 0.72</code>）：<ul>
+<li><strong>正样本 <code>dep_tp</code></strong>（要求按实）：横向容差窄（<code>khw + 1.2 mm</code>）、压键深度要求高（<code>≥ 74%</code> 行程）；</li>
+<li><strong>负样本防误触 <code>dep_fp</code></strong>（要求远离）：横向包络更宽（<code>khw + fp_x_margin</code>，精调期加宽到 <code>4.0–5.2 mm</code>）、纵向包络 <code>±5.2 mm</code>、压键警戒线更低（<code>fp_z_thresh = 0.44–0.52</code>），只要非目标键刚擦到半程就会挨重罚。</li>
+</ul>
+</li>
+<li><strong>中步扫键防护（<code>--sweep-guard</code>）</strong>：</li>
+<li>50 ms 一帧的控制步间，手指高速平移可能在两帧中间把黑键扫下去，单看帧末状态 $q_1$ 几乎不可见。</li>
+<li>开启 <code>--sweep-guard</code> 后，在 $q_0$ 与 $q_1$ 之间插值 $\alpha \in {0.30, 0.50, 0.70}$ 三个中点并跑可微 FK，取三点中最大的非允许键误触概率 <code>fp_mid</code>，以 <strong><code>1.35×</code> 权重</strong>并入误触总惩罚 <code>fp_sum</code>。</li>
+<li><strong>节拍起音重奖 + 3D 指尖引导 + 手型/防抖正则</strong>：</li>
+<li><strong>击键主奖</strong>：<code>r_press = 5.2 * tp_rate + 5.5 * onset_tp_rate - fp_weight * fp_sum</code>（起音首帧额外 <code>+5.5</code> 权重，防止高 <code>fp_weight</code> 下动作变怂、错拍延迟）。</li>
+<li><strong>活动指 3D 牵引</strong>：指数核 + 线性距离把活动指尖拉向目标键按压中心。</li>
+<li><strong>闲置指悬停与预定位</strong>：非活动指尖严格锁在 <code>z ∈ [2.0 cm, 4.2 cm]</code> 悬停带（低于 2 cm 罚 <code>-24</code>，高于 4.2 cm 罚 <code>-18</code>），并随距离下个音符剩余步数平滑预移动。</li>
+<li><strong>参考跟踪与抗抖动</strong>：腕部紧跟 <code>q_ref</code>（<code>-120/-160/-180</code> 权重）+ 双手防碰撞（<code>r_wx - l_wx ≥ 12 cm</code>）+ 关节速度 $\dot{q}_1^2$ 与加速度 $(\dot{q}_1 - \dot{q}_0)^2$ 阻尼。</li>
+</ol>
+<h4>B. 拉弓小提琴（<code>Wuji2ViolinMDP</code>，47 DOF）</h4>
+<ul>
+<li><strong>左手按弦 + 右手弧形琴桥运弓双耦合</strong>：左手 40 指板按位与右手 4 弦弓毛压力必须同步到位；<strong>严格设上限封顶</strong>（按弦 <code>clamp(0, 0.76)</code>、弓压 <code>clamp(0, 0.66)</code>），按深超过阈值不再给额外正奖励，彻底避免“用力过猛反弹擦响邻弦”。</li>
+<li><strong>双侧二次方误触重罚</strong>：非目标品位罚 <code>-16.0 × (fp + 2 fp²)</code>，非目标弦弓擦罚 <strong><code>-36.0 × (fp + 3 fp²)</code></strong>。</li>
+<li><strong>真实物理弓速方向奖励</strong>：计算沿琴弓切向的真实拉弓速度 $v_{\text{bow}} = \dot{q}_y \cos(\text{roll}) + \dot{q}_z \sin(\text{roll})$，若同向弓速低于 <code>0.06 m/s</code> 罚 <code>-8.0 × ReLU(0.06 - v_bow · gdir)</code>，逼出真实的上下弓换向。</li>
+<li><strong>静止锁定与低抖动</strong>：无音符帧对腕部/手部偏差施加额外 <code>-8.0</code> 惩罚，配合 <code>-4.5 a²</code> 与腕部速度/加速度阻尼（<code>-0.65</code>）。</li>
+</ul>
+<h4>C. 电贝斯（<code>Wuji2BassMDP</code>，46 DOF）与架子鼓（<code>Wuji2DrumMDP</code>，49 DOF）</h4>
+<ul>
+<li><strong>电贝斯（calm 版）</strong>：左手 48 品丝按弦（目标 <code>0.85</code>，误触起罚线 <code>0.03</code>，<code>-18.0</code>）+ 右手 4 琴桥拨弦（目标 <code>0.82</code>，误触起罚线 <code>0.02</code>，高倍罚 <strong><code>-34.0 × (fp + 4 fp²)</code></strong>）+ 休止帧腕/指静止锁（<code>-22.0</code>）+ 速度/加速度抗抖阻尼（使终版 <code>bass_s7_calm</code> 手腕加速度抖动降低 &gt;13×，双 Panda 臂法兰误差仅 <code>1.9 mm</code>）。</li>
+<li><strong>架子鼓（calm 版）</strong>：7 上层鼓/镲 + 1 脚踩底鼓踏板统一击打目标（封顶 <code>0.85</code>），非目标鼓面误触罚 <code>-14.0 × (fp + 2 fp²)</code>，休止帧双腕（<code>-24.0</code>）与握槌双手（<code>-10.0</code>）强锁静止，配速度/加速度阻尼。</li>
+</ul>
+<h3>5.4 三类 Checkpoint 与 200 Hz 严格门禁早停</h3>
+<p>训练脚本每 <code>eval_every</code> 轮运行完整 69.2 s 真实 200 Hz MuJoCo 评测，并分别追踪三类最优权重：
+1. <code>best_f1.pt</code>：20 Hz 帧级按键 F1 最高；
+2. <code>best_clean.pt</code>：综合得分 <code>F1 + 0.50 × NoteRec - 0.0065 × AudWrong - 0.0010 × Wrong</code> 最高；
+3. <code>best_goal.pt</code>：按 <strong>200 Hz 严格逐手门禁</strong>评分（<code>PASS</code> 加 <code>1000</code> 分，优先最大化最弱那只手的命中/同步率并按 <code>-2.2 × Wrong200Hz</code> 扣分）。</p>
+<p><strong>统一 200 Hz 严格验收门禁</strong>：
+- 每只手独立音符命中率 <code>≥ 95.0%</code>；
+- 每只手独立节拍同步率（<code>±55 ms</code> 窗口内精准发声）<code>≥ 95.0%</code>；
+- 全曲 200 Hz 真实物理音频错音数 <code>Wrong200Hz ≤ 3</code>。
+- 达标即写入 <code>PASS.flag</code>，开启 <code>--stop-on-pass</code> 时在连续 2 次达标或 <code>Wrong200Hz ≤ 1</code> 时自动优雅停止。</p>
+<hr />
+<h2>六、五位乐手完整训练历程、超参数与实测数据</h2>
+<h3>6.1 终版入选权重全景对比</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">乐手（角色）</th>
+<th style="text-align: left;">最终权重</th>
+<th style="text-align: center;">所在 GPU</th>
+<th style="text-align: center;">完整续训链总耗时</th>
+<th style="text-align: center;">达到最终权重耗时</th>
+<th style="text-align: left;">最终 200 Hz 实测成绩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>三角钢琴</strong>（v1 &amp; v5 共用）</td>
+<td style="text-align: left;"><code>runs/piano_v4_laser2/best_goal.pt</code></td>
+<td style="text-align: center;">GPU 6 → 3</td>
+<td style="text-align: center;"><strong>~81.2–82 min</strong><br>（4 阶段 ~1430 轮）</td>
+<td style="text-align: center;"><strong>~79.1–79.7 min</strong><br>（末阶段仅 <code>244.6s</code>）</td>
+<td style="text-align: left;">LH <strong><code>97.0% / 96.5%</code></strong> · RH <strong><code>97.8% / 97.8%</code></strong><br>368 音 · Wrong=<strong>3</strong> · F1=<code>0.9137</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>拉弓小提琴</strong>（v5 终版）</td>
+<td style="text-align: left;"><code>runs/violin_s10_clean</code></td>
+<td style="text-align: center;">GPU 6</td>
+<td style="text-align: center;"><strong>5.3 min</strong><br>（<code>320.5s</code>，200 轮）</td>
+<td style="text-align: center;"><strong>0.9 min</strong><br>（第 25 轮 <code>55.3s</code>）</td>
+<td style="text-align: left;">LH <strong><code>96.8% / 96.8%</code></strong> · RH <strong><code>96.8% / 96.8%</code></strong><br>93 音 · Wrong=<strong>1</strong> · F1=<code>0.9783</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>电贝斯·低抖动终版</strong>（v5 终版）</td>
+<td style="text-align: left;"><code>runs/bass_s7_calm</code></td>
+<td style="text-align: center;">GPU 5</td>
+<td style="text-align: center;"><strong>17.2 min</strong><br>（<code>1030.5s</code>，500 轮）</td>
+<td style="text-align: center;"><strong>0.6 min</strong><br>（第 0 轮 <code>38.6s</code>，100/150 轮复现满分）</td>
+<td style="text-align: left;">LH <strong><code>100.0% / 100.0%</code></strong> · RH <strong><code>100.0% / 100.0%</code></strong><br>104 音 · Wrong=<strong>0</strong> · F1=<code>1.0000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>弦乐键盘</strong>（v1 四件套）</td>
+<td style="text-align: left;"><code>runs/strings_v4_fast2/best_goal.pt</code></td>
+<td style="text-align: center;">GPU 3 → 5</td>
+<td style="text-align: center;"><strong>~72.2 min</strong><br>（4 阶段 1465 轮）</td>
+<td style="text-align: center;"><strong>68.8 min</strong><br>（末阶段 <code>292.4s</code>）</td>
+<td style="text-align: left;">LH <strong><code>96.7% / 96.7%</code></strong> · RH <strong><code>99.2% / 99.2%</code></strong><br>211 音 · Wrong=<strong>3</strong> · F1=<code>0.9833</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>电贝斯·初版</strong>（v1 四件套）</td>
+<td style="text-align: left;"><code>runs/bass_s3/best_clean.pt</code></td>
+<td style="text-align: center;">GPU 6</td>
+<td style="text-align: center;"><strong>24.6 min</strong><br>（<code>1475.3s</code>，3 阶段 860 轮）</td>
+<td style="text-align: center;"><strong>19.5 min</strong><br>（末阶段 <code>64.1s</code>）</td>
+<td style="text-align: left;">LH <strong><code>100.0% / 100.0%</code></strong> · RH <strong><code>100.0% / 100.0%</code></strong><br>104 音 · Wrong=<strong>1</strong> · F1=<code>0.9952</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>架子鼓</strong>（v1 / v2 低抖动）</td>
+<td style="text-align: left;"><code>drums_s1</code> / <code>drums_s2_calm</code></td>
+<td style="text-align: center;">GPU 7 / 6</td>
+<td style="text-align: center;"><strong>8.9 min</strong> (<code>534.5s</code>) /<br><strong>14.2 min</strong> (<code>850.3s</code>)</td>
+<td style="text-align: center;"><strong>1.1 min</strong> (<code>66.5s</code>) /<br><strong>7.5 min</strong> (<code>448.9s</code>)</td>
+<td style="text-align: left;">LH <strong><code>100.0% / 100.0%</code></strong> · RH <strong><code>100.0% / 100.0%</code></strong> · Kick <strong><code>100%</code></strong><br>184 击 · Wrong=<strong>0</strong> · F1=<code>1.0000</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6.2 逐阶段超参数与调优演进明细</h3>
+<h4>1. 三角钢琴（Piano）：4 阶段“打底 → 抑错 → 修物理 IK → 激光定点精调”</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: center;">GPU</th>
+<th style="text-align: left;">续训起点</th>
+<th style="text-align: left;">关键超参数</th>
+<th style="text-align: left;">轮次与耗时</th>
+<th style="text-align: left;">阶段产出与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Stage 1</strong> <code>piano_v3_s1</code></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">从零</td>
+<td style="text-align: left;"><code>envs=64/w=24</code>, <code>fp=2.2</code>, <code>margin=2.8mm</code>, <code>res×1.45</code>, <code>lr=3e-4→5e-5</code>, <code>noise=0.20→0.03</code>, <code>--compile</code></td>
+<td style="text-align: left;"><code>550/550</code> 轮<br><strong><code>2039.7s</code> (34.0m)</strong></td>
+<td style="text-align: left;">快速学会全曲 368 音基础弹奏，<code>F1=0.9336</code>，错音 34</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 2</strong> <code>piano_v3_s2</code></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>v3_s1/best_f1</code></td>
+<td style="text-align: left;"><code>envs=64/w=24</code>, <strong><code>fp=6.5</code></strong>, <code>--hard-mining</code>, <code>lr=1.2e-4→1.2e-5</code>, <code>noise=0.06→0.006</code>, <code>warmup=160/220</code></td>
+<td style="text-align: left;"><code>450/450</code> 轮<br><strong><code>1124.6s</code> (18.7m)</strong></td>
+<td style="text-align: left;">压低错音至 16，<code>F1=0.9509</code>，但受旧 IK 限制双手同步停在 ~93–94%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 3</strong> <code>piano_v4_fast</code></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>v3_s2/best_f1</code></td>
+<td style="text-align: left;"><strong>切换 v4 新物理 IK</strong> + <code>--calm-mode</code>, <code>envs=20/w=20</code>, <strong><code>fp=8.5</code></strong>, <code>margin=4.0mm</code>, <code>z_th=0.48</code>, <code>lr=8e-5→8e-6</code>, <code>noise=0.045→0.004</code></td>
+<td style="text-align: left;"><code>380</code> 轮（日志至 375 轮 <code>1334.8s</code>，全完约 <strong><code>~1370s</code> / 22.8m</strong>）</td>
+<td style="text-align: left;">仅 4 分钟双手卡拍即突破 <strong>99.6% / 99.3%</strong>；第 285 轮 (<code>973.0s</code>) 将 200 Hz 错音压到 <strong>4</strong>（距门禁仅差 1 音）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 4</strong> <code>piano_v4_laser2</code></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>v4_fast/best_goal</code></td>
+<td style="text-align: left;"><code>envs=16/w=16</code>, <strong><code>fp=12.0</code></strong>, <strong><code>margin=5.2mm</code></strong>, <strong><code>z_th=0.44</code></strong>, <code>lr=2.5e-5→4e-6</code>, <code>noise=0.015→0.002</code>, <code>eval=10</code></td>
+<td style="text-align: left;">第 <strong>30 轮 (<code>244.6s</code> / 4.1m)</strong> 达标；至 50 轮 (<code>371.3s</code>) 停机</td>
+<td style="text-align: left;"><strong>200 Hz 错音压到 3</strong>，LH 97.0%/96.5%、RH 97.8%/97.8%，<strong>PASS!</strong></td>
+</tr>
+</tbody>
+</table>
+<h4>2. 弦乐键盘（Strings, v1 四件套）：同结构 4 阶段</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: center;">GPU</th>
+<th style="text-align: left;">续训起点</th>
+<th style="text-align: left;">关键超参数</th>
+<th style="text-align: left;">轮次与耗时</th>
+<th style="text-align: left;">阶段产出与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Stage 1</strong> <code>strings_v3_s1</code></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">从零</td>
+<td style="text-align: left;">同 <code>piano_v3_s1</code>（<code>fp=2.2</code>, <code>lr=3e-4→5e-5</code>）</td>
+<td style="text-align: left;"><code>550/550</code> 轮 · <strong><code>1840.1s</code> (30.7m)</strong></td>
+<td style="text-align: left;"><code>F1=0.9317</code>，错音 20</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 2</strong> <code>strings_v3_s2</code></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>v3_s1/best_f1</code></td>
+<td style="text-align: left;">同 <code>piano_v3_s2</code>（<code>fp=6.5</code>, <code>--hard-mining</code>）</td>
+<td style="text-align: left;"><code>450/450</code> 轮 · <strong><code>905.5s</code> (15.1m)</strong></td>
+<td style="text-align: left;"><code>F1=0.9524</code>，错音降至 10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 3</strong> <code>strings_v4_fast</code></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>v3_s2/best_f1</code></td>
+<td style="text-align: left;"><strong>切换 v4 新物理 IK</strong>，<code>envs=20/w=20</code>, <code>fp=8.2</code>, <code>margin=4.0mm</code>, <code>z_th=0.48</code>, <code>lr=8e-5→8e-6</code></td>
+<td style="text-align: left;"><code>360/360</code> 轮 · <strong><code>1091.7s</code> (18.2m)</strong></td>
+<td style="text-align: left;">第 90 轮即 <code>F1=0.9876</code>，第 270 轮 (<code>776.0s</code>) 压至 Wrong=4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stage 4</strong> <code>strings_v4_fast2</code></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>v4_fast/best_goal</code></td>
+<td style="text-align: left;"><code>envs=20/w=20</code>, <code>fp=9.6</code>, <code>margin=4.4mm</code>, <code>z_th=0.46</code>, <code>lr=4e-5→6e-6</code>, <code>noise=0.025→0.003</code></td>
+<td style="text-align: left;">第 <strong>75 轮 (<code>292.4s</code> / 4.9m)</strong> 达标；至 105 轮 (<code>493.9s</code>) 停机</td>
+<td style="text-align: left;"><strong>200 Hz 错音压到 3</strong>，<code>F1=0.9833</code>，LH 96.7%、RH 99.2%，<strong>PASS!</strong></td>
+</tr>
+</tbody>
+</table>
+<h4>3. 拉弓小提琴（Violin, v5 终版）</h4>
+<ul>
+<li><strong>物理迭代要点（<code>s1 → s9</code> 诊断 → <code>s10_clean</code> 定版）</strong>：小提琴比键盘更难的地方在于<strong>真实物理琴弓与琴弦的弹性反弹</strong>——早期版本在换弦与弓向反转瞬间因欠阻尼导致连跳擦响邻弦。通过修改小提琴物理模型为临界阻尼弓轨、精确标定 4 弦弧形琴桥切角 <code>VIOLIN_BRIDGE_ANGLES_RAD</code>，并将残差幅度收紧至手术级精度（右腕 <code>[5, 8, 6] mm</code>，右握弓 <code>0.02 rad</code>），最终在 <code>violin_s10_clean</code>（GPU 6，<code>iters=200</code>, <code>lr=1.5e-4→2e-5</code>）上<strong>全长仅跑 <code>320.5s</code>（5.3 分钟）</strong>，第 25 轮（<code>55.3s</code>）产出最优训练策略：<strong>F1 = 0.9783，双手 96.8% / 96.8%，93 音仅 1 错音，腕部加速度仅 <code>5.54 mm/frame²</code></strong>。</li>
+</ul>
+<h4>4. 电贝斯（Bass）与架子鼓（Drums）</h4>
+<ul>
+<li><strong>电贝斯 v1 链（GPU 6）</strong>：<code>bass_v5</code>（从零 350 轮，<code>506.6s</code>，<code>lr=2e-4</code> → F1=0.9289, W=9）→ <code>bass_s2</code>（续训 350 轮，<code>603.1s</code>，<code>lr=1e-4→1.5e-5</code> → F1=0.9714, W=4）→ <code>bass_s3</code>（精调 160 轮，<code>365.6s</code>，<code>lr=4.5e-5→8e-6</code>，第 20 轮 <code>64.1s</code> 达 <strong>F1=0.9952, 104/104, W=1</strong>）。</li>
+<li><strong>电贝斯 v5 低抖动终版 <code>bass_s7_calm</code>（GPU 5）</strong>：在 v2 物理/奖励包中收紧 <code>BASS_RES_SCALE</code>（腕 <code>10 mm</code>、指 <code>0.12 rad</code>）并加入强静止锁（<code>-22.0</code>）与加速度阻尼，从零训练 500 轮（<code>num_envs=64/w=32</code>, <code>1030.5s</code> / 17.2 min），直接达成 <strong>F1 = 1.0000（104/104，200 Hz 零错音）</strong>，双 Panda 臂法兰跟踪误差低至 <strong><code>1.9 mm</code></strong>。</li>
+<li><strong>架子鼓（GPU 7 / GPU 6）</strong>：</li>
+<li><code>drums_s1</code>（从零 500 轮，<code>534.5s</code> / 8.9 min）：第 50 轮（<code>66.5s</code>）即达成 <strong>F1 = 1.0000（184/184，0 错击）</strong>；</li>
+<li><code>drums_s2_calm</code>（加入低抖动阻尼从零重训 500 轮，<code>850.3s</code> / 14.2 min）：第 250 轮（<code>448.9s</code>）同样达成 <strong>F1 = 1.0000（184/184，0 错击）</strong> 且彻底消除休止期手腕高频颤动。</li>
+</ul>
+<hr />
+<h2>七、关键工程经验总结</h2>
+<ol>
+<li><strong>不能靠无脑拉高 <code>fp-weight</code> 硬压错音</strong>：当参考轨迹 <code>q_ref</code> 或物理接触阻尼本身存在几毫米误差时，单靠提高误触惩罚会让策略变得保守迟疑，导致卡拍率暴跌。<strong>正确顺序是先修物理与运动学基准（如 v4 钢琴 IK、v10 小提琴临界阻尼弓轨），再做低学习率（<code>2e-5</code> 级别）高 <code>fp-weight</code> + <code>--sweep-guard</code> 的短程定点精调</strong>，往往只需 4–5 分钟就能跨过 200 Hz 严格门禁。</li>
+<li><strong>中步扫键防护与 200 Hz 难例挖掘缺一不可</strong>：20 Hz 离散奖励看不见 50 ms 帧间扫过的黑键，必须靠 <code>--sweep-guard</code>（三中点插值 FK）+ <code>--hard-mining</code>（3× 过采样真实 200 Hz 失败事件前 8/16 步）才能把真实音频错音清到 ≤3 个。</li>
+<li><strong>世界模型与残差权限必须协同设计</strong>：把世界模型输入设为<strong>绝对控制目标 <code>ctrl_eff</code></strong>（保持马尔可夫性），同时为每个乐器设定合理的有界残差范围 <code>RES_SCALE</code> 与末层 <code>0.01×</code> 初始化，既给了策略足够的动力学补偿空间，又从结构上杜绝了机械臂大幅乱甩与不自然动作。</li>
+</ol>
+<hr />
+<h2>八、源码与原始日志索引</h2>
+<ul>
+<li><strong>核心算法源码</strong>：supermimic_core.py、piano_supermimic_mdp.py、kinematic_ref.py、midi_score.py、train_supermimic_piano.py</li>
+<li><strong>乐队完整代码包（含贝斯/鼓/小提琴/v4 补丁）</strong>：band_code.tar.gz、v4_patch.tar.gz、violin_calm_v2_bundle.tar.gz、v10_sync.tar.gz</li>
+<li><strong>关键启动脚本与训练日志</strong>：launch_v3_pipes.sh、launch_v4.sh、launch_piano_laser.sh、train_piano_v3.log、train_piano_v4_laser2.log、train_strings_v4_fast2.log、log_violin_s10_clean.txt、log_bass_s7_calm.txt、log_drums_s2_calm.txt、cos_v5_trio.log</li>
 </ul></div><script>function toggleLang(){var h=document.documentElement,n=h.lang==='zh'?'en':'zh';h.lang=n;document.getElementById('langBtn').textContent=n==='en'?'EN | 中':'中 | EN';localStorage.setItem('demo-lang',n)}function toggleTheme(){var h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.getElementById('themeBtn').textContent=n==='dark'?'☀':'☾';localStorage.setItem('demo-theme',n)}(function(){var l=localStorage.getItem('demo-lang'),t=localStorage.getItem('demo-theme');if(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='en'?'EN | 中':'中 | EN'}if(t){document.documentElement.dataset.theme=t;document.getElementById('themeBtn').textContent=t==='dark'?'☀':'☾'}})();</script></body></html>
