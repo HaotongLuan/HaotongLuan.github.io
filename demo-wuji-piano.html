@@ -1,132 +1,133 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Wuji Hand Piano Demo | Haotong Luan</title><style>
-:root{--bg:#eef4fb;--text:#222;--sub:#555;--muted:#888;--link:#268bd2;--border:#ddd}[data-theme="dark"]{--bg:#1a1a2e;--text:#d8d8d8;--sub:#aaa;--muted:#777;--link:#5dade2;--border:#333}*{box-sizing:border-box}body{font-family:Lato,'Noto Sans SC','Microsoft YaHei',Verdana,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:42px 24px 60px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1.5px dashed var(--border);padding-bottom:12px;margin-bottom:28px}.top button{border:0;background:none;color:var(--link);font:inherit;cursor:pointer}.demo-video{width:100%;display:block;background:#000;border:1px solid var(--border);border-radius:4px;margin:18px 0 28px}.copy{max-width:980px}h1{font-size:30px;line-height:1.25;margin:0 0 12px}h2{font-size:21px;border-bottom:1px solid var(--border);padding-bottom:5px;margin:28px 0 10px}h3{font-size:18px}p{margin:0 0 12px}li{margin-bottom:6px}table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}th{font-weight:bold}.cn{display:none}html[lang="zh"] .en{display:none}html[lang="zh"] .cn{display:block}.actions{margin:12px 0 26px}.actions a{margin-right:16px}@media(max-width:700px){body{padding:28px 16px 48px}h1{font-size:25px}table{font-size:12px;display:block;overflow-x:auto}}
-</style></head><body>
-<nav class="top"><a href="index.html" class="en">← Back to homepage</a><a href="index.html" class="cn">← 返回主页</a><span><button onclick="toggleLang()" id="langBtn">EN | 中</button> <button onclick="toggleTheme()" id="themeBtn">☾</button></span></nav>
-<div class="en copy"><h1>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2</h1><p>A complete technical introduction and the live demonstration are shown below.</p><div class="actions"><a href="demos/wuji-piano-supermimic.mp4" target="_blank" rel="noopener">Open video file</a></div><video class="demo-video" src="demos/wuji-piano-supermimic.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
-<h1>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2</h1>
-<p>This project develops a high-precision piano-playing controller for a 46-DoF bimanual Wuji Hand 2.2 system operating a 61-key physical hinged piano. The framework combines music fingering planning, sub-millimeter kinematic references, and a differentiable world-model residual policy trained with model-based BPTT.</p>
-<p>Training and evaluation use real MuJoCo rigid-body contact physics. Piano audio is triggered by physical key motion at 200 Hz and generated from recorded Yamaha C5 samples, with no MIDI playback track. On a single H200 GPU, the controller learns a complete high-difficulty piece from scratch in about 30 minutes and 0.26M environment steps.</p>
-<h2>Control architecture</h2>
-<ol>
-<li><strong>Global fingering planning.</strong> A Viterbi dynamic program assigns both hands and all ten fingers on a 61-key time grid while respecting finger-order, stretch, black-key, smoothness, and wrist-clearance constraints.</li>
-<li><strong>Sub-millimeter kinematic reference.</strong> Analytical Jacobians generate a four-DoF fingertip reference for each active note. The controller calibrates white-key and thumb trajectories while keeping unused fingers in a natural hovering posture.</li>
-<li><strong>Closed-loop residual policy.</strong> A 588-dimensional observation is mapped to bounded 46-dimensional residual actions. The policy corrects spring reaction, contact coupling, and tracking errors around the analytical reference.</li>
-</ol>
-<h2>Differentiable training loop</h2>
-<p>Sixty-four parallel MuJoCo environments collect real contact transitions. A learned world model predicts multi-step state changes, while differentiable forward kinematics and differentiable key-contact rewards backpropagate through 12-step imagined trajectories. The training loop includes a warmup phase, world-model updates, actor-critic updates, cosine learning-rate decay, and deterministic full-piece acceptance tests in real MuJoCo.</p>
-<h2>Physical contact and rendering mechanisms</h2>
-<ul>
-<li>An asymmetric key-force surrogate aligns gradient signals with the true hinged-key mechanics.</li>
-<li>A continuous inter-frame sweep guard checks intermediate poses to prevent accidental contact with neighboring keys.</li>
-<li>Velocity, acceleration, hovering-height, and wrist constraints regularize the motion into a stable human-like posture.</li>
-<li>Two Franka Panda arms are coupled to the wrists with centered joint limits and smooth flange alignment to avoid wrist flips.</li>
-</ul>
-<h2>Measured results</h2>
-<table><thead><tr><th>Piece</th><th>Duration</th><th>Audible wrong notes</th><th>Precision</th><th>Note recall</th><th>Beat timing</th><th>Training time</th></tr></thead><tbody>
-<tr><td><strong>Night Cruising</strong></td><td>49.27 s</td><td><strong>0</strong> across 327 onsets</td><td><strong>99.92%</strong></td><td><strong>98.79%</strong></td><td><strong>99.2%</strong> green-key timing</td><td>30.6 min</td></tr>
-
-</tbody></table>
-<p>The reported piece is evaluated with 200 Hz physical key contacts and recorded piano samples. The resulting motion keeps the wrists stable, avoids arm flips, and preserves continuous feedback between the hands, piano, and controller.</p>
-</div>
-<div class="cn copy"><h1>基于双灵巧手（Wuji Hand 2.2）的高精度实时物理钢琴演奏控制</h1><p>下面展示完整技术介绍和 Demo 视频。</p><div class="actions"><a href="demos/wuji-piano-supermimic.mp4" target="_blank" rel="noopener">打开视频文件</a></div><video class="demo-video" src="demos/wuji-piano-supermimic.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>基于双灵巧手（Wuji Hand 2.2）的高精度实时物理钢琴演奏控制</h1>
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Call of Silence Demo | Haotong Luan</title><style>:root{--bg:#eef4fb;--text:#222;--link:#268bd2;--border:#ddd}[data-theme="dark"]{--bg:#1a1a2e;--text:#d8d8d8;--link:#5dade2;--border:#333}*{box-sizing:border-box}body{font-family:Lato,'Noto Sans SC','Microsoft YaHei',Verdana,sans-serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:42px 24px 60px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1.5px dashed var(--border);padding-bottom:12px;margin-bottom:28px}.top button{border:0;background:none;color:var(--link);font:inherit;cursor:pointer}.demo-video{width:100%;display:block;background:#000;border:1px solid var(--border);border-radius:4px;margin:18px 0 28px;max-height:680px;object-fit:contain}.copy{max-width:980px}h1{font-size:30px;line-height:1.25;margin:0 0 12px}h2{font-size:21px;border-bottom:1px solid var(--border);padding-bottom:5px;margin:28px 0 10px}p{margin:0 0 12px}li{margin-bottom:6px}table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}.cn{display:none}html[lang="zh"] .en{display:none}html[lang="zh"] .cn{display:block}.actions{margin:12px 0 26px}@media(max-width:700px){body{padding:28px 16px 48px}h1{font-size:25px}table{font-size:12px;display:block;overflow-x:auto}}</style></head><body><nav class="top"><a href="index.html" class="en">← Back to homepage</a><a href="index.html" class="cn">← 返回主页</a><span><button onclick="toggleLang()" id="langBtn">EN | 中</button> <button onclick="toggleTheme()" id="themeBtn">☾</button></span></nav><div class="en copy"><h1>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em></h1><p>A complete technical introduction and the live demonstration are shown below.</p><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">Open video file</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em></h1>
+<p>This project extends real-physics dexterous performance from a single piano to a complete multi-robot chamber band. Three bimanual robotic musicians use six Wuji Hand 2.2 dexterous hands and six 7-DoF Franka Panda arms, with 139 actuated dexterous degrees of freedom across one concert stage.</p>
+<p>The 69.2-second arrangement of <em>Call of Silence</em> spans a 61-key hinged grand piano, a four-string curved-bridge bowed violin, and a four-string electric bass. Each musician is trained and evaluated under 100% real 200 Hz MuJoCo rigid-body contact physics. Every sound is triggered by physical key, fingering-and-bowing, or fretting-and-plucking contacts, with no fabricated MIDI playback track.</p>
+<h2>Unified control architecture</h2><ol><li><strong>Shared score and clock.</strong> All three musicians follow one 0.05 s timeline for cross-instrument synchronization.</li><li><strong>Instrument-specific priors.</strong> Piano fingering uses Viterbi planning and analytical inverse kinematics. Violin control models 40 fingerboard contacts and curved bow tracks. Bass control models 48 fret contacts and alternating finger plucks.</li><li><strong>Differentiable residual control.</strong> A differentiable world model and model-based BPTT refine bounded residual actions around the kinematic references.</li></ol>
+<h2>Training, audio, and stage rendering</h2><ul><li>All three robots share a 200 Hz physics clock with 0.005 s × 10 substeps and zero accumulated cross-robot timing drift.</li><li>Real MuJoCo contact events trigger recorded piano, bowed-violin, and electric-bass samples.</li><li>The final render places all three bimanual Panda systems on one symmetric concert stage.</li></ul>
+<h2>Full-piece results</h2><table><thead><tr><th>Musician</th><th>DOF</th><th>Notes</th><th>Left hit / timing</th><th>Right hit / timing</th><th>Wrong notes</th><th>Gate</th></tr></thead><tbody><tr><td><strong>Grand piano</strong></td><td>46</td><td>368</td><td><strong>97.0% / 96.5%</strong></td><td><strong>97.8% / 97.8%</strong></td><td><strong>3</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Bowed violin</strong></td><td>47</td><td>93</td><td><strong>96.8% / 96.8%</strong></td><td><strong>96.8% / 96.8%</strong></td><td><strong>1</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Electric bass</strong></td><td>46</td><td>104</td><td><strong>100.0% / 100.0%</strong></td><td><strong>100.0% / 100.0%</strong></td><td><strong>0</strong></td><td><strong>PASS</strong></td></tr><tr><td><strong>Full ensemble</strong></td><td><strong>139</strong></td><td><strong>565</strong></td><td><strong>96.8%–100.0%</strong></td><td><strong>96.8%–100.0%</strong></td><td><strong>4</strong></td><td><strong>ALL PASS</strong></td></tr></tbody></table>
+<p>The complete arrangement demonstrates synchronized multi-instrument dexterous control, real contact-triggered sound, stable arm motion, and a single-stage presentation.</p></div><div class="cn copy"><h1>基于多机双灵巧手（Wuji Hand 2.2）的真实物理室内乐队合奏控制：《Call of Silence》</h1><p>下面展示完整技术介绍和 Demo 视频。</p><div class="actions"><a href="demos/call-of-silence-live-stage.mp4" target="_blank" rel="noopener">打开视频文件</a></div><video class="demo-video" src="demos/call-of-silence-live-stage.mp4" controls autoplay muted loop playsinline preload="metadata"></video><h1>基于多机双灵巧手（Wuji Hand 2.2）的真实物理室内乐队合奏控制：《Call of Silence》</h1>
 <blockquote>
 <p><strong>项目简介（可直接放主页 Hero / Summary 区）</strong><br />
-本项目面向 <strong>46 自由度双灵巧手（Bimanual Wuji Hand 2.2）</strong> 与 <strong>61 键真实物理铰链钢琴</strong>，构建了一套融合 <strong>音乐指法规划 + 亚毫米运动学参考 + 可微世界模型解析梯度强化学习（Model-Based BPTT）</strong> 的端到端双臂灵巧操作控制框架。全部训练与评估均在 <strong>100% 真实 MuJoCo 刚体接触物理</strong>下完成，音频完全由 200 Hz 真实物理琴键触发 Yamaha C5 实录三角钢琴采样生成（零 MIDI 伪造音轨）。在单张 H200 GPU 上仅需 <strong>~30 分钟（约 0.26M 环境步）</strong>，即可完成完整高潮版 <em>Night Cruising</em>（49.3 s）的从零训练，实现 <strong>200 Hz 真物理实录音频 <code>0</code> 听觉错音</strong>、<strong><code>99.2%</code> 节拍零漂移绿键卡拍</strong> 与 <strong>零手腕翻转的平稳类人演奏姿态</strong>。</p>
+本项目将双灵巧手真物理演奏从单一钢琴进一步扩展至 <strong>跨乐器多机协同的完整室内乐队（3 台双臂机器人 · 6 只 Wuji Hand 2.2 灵巧手 · 6 条 7 轴 Franka Panda 机械臂 · 共 139 个灵巧控制自由度）</strong>，在同一座 3D 音乐厅聚光灯舞台上完整合奏泽野弘之经典曲目 <strong><em>Call of Silence</em>（69.2 s 完整高潮版）</strong>。乐队由 <strong>61 键真实物理三角钢琴、4 弦弧形弓桥真实物理拉弓小提琴、4 弦 12 品真实物理电贝斯</strong> 组成：每台乐手独立在 <strong>100% 真实 MuJoCo 200 Hz 刚体接触物理</strong> 下，通过 <strong>“乐器专属指法与运动学先验 + 可微世界模型解析梯度强化学习（Model-Based BPTT）”</strong> 完成训练与闭环推理；全部音轨严格由 200 Hz 真实物理触键、按弦+拉弓、按品+拨弦耦合事件触发实录乐器采样生成（<strong>零 MIDI 伪造音轨</strong>）。全员 <strong>6 只机械手全部独立通过 200 Hz 严格门禁</strong>（逐手命中率 <code>96.8%–100.0%</code>、±55 ms 节拍同步率 <code>96.5%–100.0%</code>、全曲 561 次实录起音仅 4 处极微弱误触、电贝斯 <code>100.0% / 0</code> 错音），实现多机零漂移实时合奏与电影级一体舞台呈现。</p>
 </blockquote>
 <p><em>(English Tagline for Bilingual Homepage)</em>  </p>
 <blockquote>
-<p><strong>Real-Physics Bimanual Dexterous Piano Playing with Wuji Hand 2.2:</strong> A hierarchical reference-guided residual control framework trained via differentiable world-model BPTT and continuous mid-step anti-collision guards. Trained from scratch in <strong>~30 min (<code>0.26M</code> env steps) on a single H200 GPU</strong>, achieving <strong>0 audible wrong notes across 327 real-MuJoCo Yamaha C5 grand piano onsets</strong> (<code>99.92%</code> precision, <code>98.79%</code> note recall, <code>0.000 ms</code> beat drift) on full-climax <em>Night Cruising</em>.</p>
+<p><strong>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — <em>Call of Silence</em>:</strong> Three bimanual <strong>Wuji Hand 2.2 + Dual Franka Panda</strong> robotic musicians (<strong>6 dexterous hands, 139 actuated dexterous DOFs</strong>) performing <em>Call of Silence</em> (69.2 s full-climax arrangement) together on one unified live concert stage across <strong>a 61-key hinged Grand Piano, a curved-bridge Bowed Concert Violin, and a 4-string Electric Bass</strong>. Every instrument runs <strong>100% real 200 Hz MuJoCo rigid-body contact physics</strong> trained via differentiable world-model BPTT with <strong>zero fake MIDI audio</strong> — every note is strictly triggered by real physical key depressions, coupled fret-and-bow strokes, and coupled fret-and-pluck contacts. All <strong>6 independent hands pass strict 200 Hz per-hand gates</strong> (<code>96.5%–100.0%</code> beat-synchronized recall within ±55 ms; Electric Bass <code>100.0% / 0 wrong notes</code>; Violin <code>96.8% / 1 wrong</code>; Piano <code>97.0%–97.8% / 3 wrong</code>).</p>
 </blockquote>
 <hr />
-<h2>一、整体控制策略解析（三层分层残差架构）</h2>
-<p>灵巧手弹钢琴是一个典型的 <strong>高维强接触、毫秒级时空对齐、低容错</strong> 控制难题：46 个主动关节（双手各 20 自由度 + 双腕 6 自由度）必须在 61 个宽仅 <code>23.5 mm</code>（黑键仅 <code>11 mm</code>）的物理琴键上精准发力，既要克服真实键簧反力将琴键压过 <code>72%</code> 触发行程，又不能在移动过程中擦碰任何相邻琴键。</p>
-<p>为此，本策略没有采用低效的纯端到端黑盒探索，而是设计了 <strong>“音乐指法规划 → 亚毫米运动学先验 → 闭环物理残差策略”</strong> 的三层协同架构：</p>
+<h2>一、多乐器统一控制策略架构（分层残差 + 跨乐器耦合接触）</h2>
+<p>相比单一钢琴演奏，多机跨乐器乐队合奏需要同时攻克 <strong>三类截然不同的刚体接触机理</strong> 与 <strong>毫秒级全乐队共享时间轴同步</strong>：</p>
 <pre><code class="language-mermaid">flowchart LR
-    A[&quot;MIDI 乐谱输入\n(61 键时空目标)&quot;] --&gt; B[&quot;1. 全局指法规划\nViterbi DP 双手十指分配&quot;]
-    B --&gt; C[&quot;2. 亚毫米运动学先验 q_ref(t)\n4-DOF 解析逆解 + 白键宽区避障&quot;]
-    C --&gt; D[&quot;3. 可微世界模型闭环残差策略 π(obs)\n588-D 观测 → 46-D 有界残差动作&quot;]
-    D --&gt; E[&quot;真实 MuJoCo 物理仿真\n200 Hz 物理接触 · 0.005s 零漂移步长&quot;]
-    E --&gt;|&quot;真实状态反馈 (q, dq)&quot;| D
-    E --&gt;|&quot;200 Hz 真实物理击键&quot;| F[&quot;实录 Yamaha C5 三角钢琴音轨\n+ 零翻转双 Panda 机械臂渲染&quot;]
+    A[&quot;多声部总谱\n(统一 0.05s 共享时间轴 · 69.2s)&quot;] --&gt; B1[&quot;三角钢琴 (46 DOF)\n61 键铰链击键 · Viterbi 十指 DP&quot;]
+    A --&gt; B2[&quot;拉弓小提琴 (47 DOF)\n40 指板按弦 + 弧形弓桥 4 弦拉弓&quot;]
+    A --&gt; B3[&quot;电贝斯 (46 DOF)\n48 品丝按弦 + 4 琴桥交替拨弦&quot;]
+    B1 --&gt; C[&quot;分层运动学先验 q_ref(t)\n+ 可微世界模型解析梯度策略 π(obs)&quot;]
+    B2 --&gt; C
+    B3 --&gt; C
+    C --&gt; D[&quot;100% 真实 MuJoCo 200 Hz 物理仿真\n0.005s × 10 子步 · 0.000 ms 跨机漂移&quot;]
+    D --&gt;|&quot;200 Hz 真实接触与耦合触发&quot;| E[&quot;多轨实录乐器声学混音\n(Yamaha C5 · 揉弦小提琴 · 均衡电贝斯)&quot;]
+    D --&gt;|&quot;双臂平滑 7-DOF 逆解&quot;| F[&quot;统一 3D 音乐厅三机对称舞台\n1920×1080 @ 30fps 动态聚光灯成片&quot;]
 </code></pre>
-<h3>1. 第一层：基于动态规划（Viterbi DP）的双手十指指法规划</h3>
+<h3>1. 三角钢琴乐手（46 DOF · 61 键真实物理铰链钢琴）</h3>
 <ul>
-<li>将任意 MIDI 乐谱按 <code>20 Hz</code>（<code>0.05 s/step</code>）对齐到 61 键时空网格，区分左右手声部并保证连续同键击奏的回弹间隔。</li>
-<li>使用 <strong>Viterbi 动态规划</strong> 在满足人体工学单调指序约束下，联合优化指距伸展代价、黑键拇指/小指规避代价与手掌横移平滑度，自动生成包含<strong>双手大拇指（LT/RT）</strong>在内的完整十指指法，并强制双手腕间距 <code>≥ 13.0 cm</code> 防止碰撞。</li>
+<li><strong>指法与运动学先验</strong>：采用 Viterbi 动态规划自动规划包含双手大拇指在内的十指指法，结合白键宽区避障与 4-DOF 解析雅可比逆解，将活跃指尖垂直精度校准至亚毫米级（<code>0.33 mm</code> 均值误差）。</li>
+<li><strong>抗滑擦闭环精修</strong>：在 <code>5.0 mm</code> 精细指尖接触建模、非对称杠杆代理奖励与连续帧间防滑擦守卫（<code>--sweep-guard</code>）基础上，引入难例时间窗过采样（<code>--hard-mining</code>），在全曲 368 个密集双声部音符上实现 <strong>左手 <code>97.0%</code>（卡拍 <code>96.5%</code>）、右手 <code>97.8%</code>（卡拍 <code>97.8%</code>）、200 Hz 错音仅 <code>3</code> 处</strong>。</li>
 </ul>
-<h3>2. 第二层：亚毫米级 10 指运动学参考轨迹 $q_{\text{ref}}(t)$</h3>
+<h3>2. 四弦拉弓音乐会小提琴乐手（47 DOF · 真实左手按弦 + 右手弧形运弓耦合）</h3>
 <ul>
-<li><strong>精确解析逆解</strong>：利用 MuJoCo 解析雅可比矩阵 <code>mj_jacSite</code> 逐帧求解 10 指 4-DOF 阻尼最小二乘逆解，将活跃指尖的垂直下压精度控制在 <strong><code>0.56–0.78 mm</code></strong>，闲置手指自然维持在键面上方 <code>2.8 cm</code> 的弧形钢琴手型并提前预定位至下一个音符。</li>
-<li><strong>白键宽区与拇指 S 曲线解耦</strong>：针对白键前后区宽度差异（黑键前方宽 <code>23.5 mm</code>，黑键夹缝仅 <code>12.6 mm</code>），将白键长指击键点校准在黑键前方 <code>28 mm</code>（<code>y = -0.118 m</code>），仅在拇指/黑键帧前向平滑过渡（<code>±1 步</code> 拓宽 + <code>half_win=2</code> 高斯 S 曲线），既保证双手大拇指稳定落键，又消除手腕前后剧烈抽动与黑键侧边误触。</li>
+<li><strong>物理耦合建模</strong>：打破“把弦乐当键盘弹”的简化，真实建模 4 根弦（G3–E5）× 10 品共 <strong>40 个物理指板按弦触点</strong> 与 <strong>弧形弓桥 4 条临界阻尼拉弓弦轨</strong>；右手多出第 47 个主动自由度 <strong>手腕运弓偏航角（<code>r_wrist_yaw</code>）</strong>，持真实马尾琴弓完成上下弓交替与跨弦切换。</li>
+<li><strong>物理发声门控</strong>：仅当右手马尾琴弓物理切入目标弦轨超过触发阈值时才产生拉弓起音，且音高严格由该瞬时左手物理压住的最高品位决定（左手按错或慢半拍即直接记为错音）。最终实现 <strong>左手 <code>96.8%</code>、右手 <code>96.8%</code>、全曲 93 音仅 <code>1</code> 处错音</strong>，运弓平稳自然。</li>
 </ul>
-<h3>3. 第三层：闭环物理残差策略 $\pi_\theta(\text{obs})$</h3>
-<p>开环运动学轨迹无法应对真实琴键弹簧反力、多指耦合动力学及动态接触误差，因此由神经网络策略输出有界残差修正：
-$$u_t = \text{clip}!\left(q_{\text{ref}}(t+1) + s_{\text{res}} \odot a_t,\; u_{\min},\; u_{\max}\right), \quad a_t \in [-1, 1]^{46}$$
-- <strong>588 维高信息密度观测</strong>：包含当前关节位置/速度 <code>q(46), dq(46)</code>、10 指尖精确 3D 世界坐标 <code>(30)</code>、上一拍动作 <code>(46)</code>、<strong>未来 6 步（<code>0.30 s</code>）前瞻逐指相对目标向量 <code>(240)</code></strong> 与手腕前瞻 <code>(12)</code>、当前及下一拍 61 键目标 <code>(122)</code>、以及与参考轨的实时跟踪误差 <code>q_ref(t+1) - q(t)</code> <code>(46)</code>。
-- <strong>紧凑残差幅值锁防抖</strong>：手腕残差严格限幅在厘米级（<code>±1.4 / 1.0 / 0.7 cm</code>），迫使策略用细腻的手指发力完成精准击键，而不是靠大幅晃动手臂“砸键”。</p>
-<hr />
-<h2>二、训练过程解析（可微世界模型 + 解析梯度 BPTT）</h2>
-<p>传统无模型强化学习（如 PPO / SAC）仅依赖标量奖励做零阶采样估计，在 46 自由度、强接触稀疏错音的钢琴任务上极难收敛。本项目采用 <strong>Model-Based 解析策略梯度（Differentiable World Model + Analytic BPTT）</strong> 训练闭环：</p>
-<h3>1. 训练闭环流程</h3>
-<ol>
-<li><strong>并行真实物理采样（<code>64</code> 并行 MuJoCo 环境）</strong>：利用无 GIL 的 C 级多线程 <code>mj_step</code> 并行推进 64 个真实物理钢琴环境，采用精确同步步长 <strong><code>timestep = 0.005 s × 10 substeps = 0.050000 s</code></strong>，彻底消除累积节拍漂移。</li>
-<li><strong>快速冷启动（Warmup，仅 ~19 秒）</strong>：先采集 <code>80 × 64</code> 条轨迹，对 5 层 <code>1536</code> 宽残差 <strong>世界模型 $f_\phi(s_t, u_t) \to \Delta s_t$</strong> 进行 <code>200</code> 次预训练，快速掌握双灵巧手与琴键接触的真实动力学。</li>
-<li><strong>主迭代循环（<code>1000 iters</code>，总计仅 <code>0.26M</code> 环境步，单卡 H200 约 30 分钟）</strong>：</li>
-<li>每轮仅向真实 MuJoCo 采集 <code>4 × 64 = 256</code> 步新数据写入经验池；</li>
-<li>更新 <strong>世界模型</strong> <code>4</code> 次（8 步多步 rollout 预测一致性损失，收敛误差 <code>wm ≈ 0.02–0.03</code>）；</li>
-<li>更新 <strong>策略网络（Actor <code>1024-512-256</code>）与价值网络（Critic <code>512-256</code>）</strong> <code>2</code> 次：从经验池采样 <code>2048</code> 个起始状态，在学习到的世界模型内沿 <strong><code>H = 12</code> 步（<code>0.60 s</code>）</strong> 展开想象轨迹，<strong>将精确的 GPU 可微正运动学（<code>Wuji2DifferentiableFK</code>）与可微物理按键奖励直接沿时间反向传播（BPTT）更新策略权重</strong>，并辅以余弦退火学习率（<code>3e-4 → 2.5e-5</code>）与线性衰减探索噪声（<code>0.14 → 0.006</code>）。</li>
-<li><strong>严格真物理确定性验收</strong>：每 <code>100</code> 轮脱离世界模型，在 <strong>100% 真实 MuJoCo</strong> 中从头到尾零噪声跑完整首曲目，自动以兼顾 F1 与零听觉错音的综合指标保存 <code>best_clean.pt</code>。</li>
-</ol>
-<h3>2. 针对灵巧手弹琴痛点的四项核心训练与渲染机制</h3>
+<h3>3. 四弦电贝斯乐手（46 DOF · 真实左手按品 + 右手食中指交替拨弦耦合）</h3>
 <ul>
-<li><strong>非对称杠杆力学按键代理（<code>surrogate_vs_mujoco_f1 = 95.7%–98.2%</code>）</strong>：依据指尖落点力臂 <code>(-y)</code> 与球底高度精确计算琴键铰链倾角占比，对正样本（要求压深 <code>≥ 74%</code> 且居中）与负样本（宽边距、低阈值 <code>48%–50%</code> 预警）施加非对称约束，让梯度精准对齐真实 MuJoCo 物理接触。</li>
-<li><strong>连续帧间防滑擦守卫（<code>--sweep-guard</code>）</strong>：仅惩罚 <code>50 ms</code> 帧端点的错音会导致手指在帧间横移时扫响黑键；本方法在每一步想象轨迹内批量计算 <code>α ∈ {0.30, 0.50, 0.70}</code> 三个中间插值姿态的可微正运动学并惩罚对非目标键的扫碰，将 <strong>200 Hz 真实音频错音彻底压降至 <code>0</code></strong>。</li>
-<li><strong>类人平稳动力学正则</strong>：同时对关节速度 <code>dq</code>、加速度 <code>acc = dq_1 - dq_0</code> 及闲置指悬停高度带 <code>[2.0, 4.2] cm</code> 施加惩罚，将手腕垂直抖动压至 <strong><code>1.84 cm</code></strong>、手指均方根角速度压至 <strong><code>1.20–1.28 rad/s</code></strong>。</li>
-<li><strong>零翻转双臂逆解与实录钢琴声学闭环</strong>：渲染阶段将双 7 轴 Franka Panda 臂通过居中腕轴限位（规避 <code>j5/j7</code> 180° 奇异翻转）、2-DOF 法兰轴向对齐、零相位时间滤波与每帧角步长硬约束（实测最大步长仅 <strong><code>2.34°–2.85°/帧</code></strong>、法兰对接误差 <strong><code>1.58–2.75 mm</code></strong>）无缝耦合至 Wuji 手腕；音频则严格从 200 Hz 真实琴键位移与击键速度触发 30 组 Yamaha C5 实录采样，做到“所见即所闻”。</li>
+<li><strong>物理耦合建模</strong>：真实构建 4 弦（E1–G2）× 12 品共 <strong>48 个物理品丝触点</strong> 与 <strong>4 个琴桥拨弦机械触发器</strong>，左手按品与右手食/中指交替指弹（<code>fingerstyle</code>）必须毫秒级时空对齐。</li>
+<li><strong>低抖动平稳控制</strong>：结合平滑手腕正则化（将手腕加速度抖动压低 13× 以上）与有界残差控制，在全曲 104 个低音节拍音符上达成 <strong>左手 <code>100.0%</code>、右手 <code>100.0%</code>、200 Hz 零错音（<code>Wrong = 0</code>）</strong>，双 Franka Panda 机械臂法兰跟踪误差低至 <strong><code>1.9 mm</code></strong>。</li>
 </ul>
 <hr />
-<h2>三、核心优势与实测表现</h2>
-<h3>四大核心优势</h3>
+<h2>二、训练、声学闭环与统一舞台呈现机制</h2>
 <ol>
-<li><strong>百倍级样本效率，单卡半小时可从零习得高难度整曲</strong><br />
-   借助可微世界模型 + GPU 可微正运动学的解析梯度（一阶导数信号），每根手指都能直接获知“向哪个关节方向微调可多压深 1 mm 或避开黑键 2 mm”。仅需 <strong><code>0.26M</code> 真实环境步、单张 H200 约 <code>30 分钟</code></strong> 即可收敛，相较传统无模型 RL（通常需数千万至上亿步、训练数天）效率提升超过 <strong>100×</strong>。</li>
-<li><strong>200 Hz 真物理实录音频 <code>0</code> 听觉错音（630 次击键零误触）</strong><br />
-   通过非对称杠杆代理、<code>5.0 mm</code> 精细指尖接触建模与连续帧间 <code>--sweep-guard</code>，两首风格迥异的高难度曲目在 200 Hz 真物理击键音频审计中均实现 <strong><code>0</code> 个错音</strong>，彻底解决了灵巧手弹琴“看似弹得快、细听全是杂音”的顽疾。</li>
-<li><strong>毫秒级零漂移节拍同步与自然类人演奏姿态</strong><br />
-   精确 <code>0.005 s × 10</code> 物理步长实现 <strong><code>0.000 ms</code> 节拍漂移</strong>，渲染绿键卡拍率高达 <strong><code>99.2%</code></strong> 与 <strong><code>97.5%</code></strong>；双手十指含左右大拇指全部自然参与，手腕稳健、零“蜘蛛手”乱飞、机械臂零腕部翻转。</li>
-<li><strong>全流程真实物理闭环，无作弊、可迁移</strong><br />
-   不依赖运动学直接改写琴键状态，也不使用合成 MIDI 轨替代物理发声；所有音符、力度与时长均来自 MuJoCo 刚体接触动力学，框架可直接扩展至任意 61 键双手曲目。</li>
+<li><strong>统一零漂移物理时钟</strong>：三台机器人共享精确的 <strong><code>0.005 s × 10 substeps = 0.050000 s</code></strong> 仿真时钟（200 Hz 物理步进 / 20 Hz 策略控制），全曲 69.20 秒内跨乐手节拍累计漂移为 <strong><code>0.000 ms</code></strong>。</li>
+<li><strong>可微世界模型解析梯度（Model-Based BPTT）</strong>：每台乐手均在并行真实 MuJoCo 环境中采集少量交互轨迹，拟合残差世界模型并在想象视界内结合 <strong>GPU 可微正运动学（<code>Wuji2DifferentiableFK</code>）</strong> 反向传播解析策略梯度，显著缩短高维灵巧手多接触任务的收敛周期。</li>
+<li><strong>100% 真物理 200 Hz 实录声学闭环</strong>：</li>
+<li><strong>钢琴声部</strong>：由 200 Hz 真实琴键位移与击键速度触发 Yamaha C5 实录三角钢琴采样，叠加按小节换踩的音乐会延音踏板建模与强弱句法动态（<code>RMS = 0.1571</code>）；</li>
+<li><strong>拉弓小提琴声部</strong>：由真实按弦+运弓耦合事件触发小提琴实录采样，加入自然弓压呼吸起音与 5.4 Hz 延迟揉弦，呈现宽广的抒情高潮弧线（<code>RMS = 0.1016</code>）；</li>
+<li><strong>电贝斯声部</strong>：由真实按品+拨弦耦合事件触发电贝斯实录采样，结合适度谐波泛音清晰度处理与均衡混音比例（<code>RMS = 0.1028</code>），在笔记本与耳机上清晰可辨且柔和托底，不喧宾夺主。</li>
+<li><strong>一体式三机对称音乐厅舞台</strong>：抛弃拼贴分屏，将三台 <strong>Wuji Hand 2.2 + 双 7 轴 Franka Panda</strong> 机器人对称置于同一座深胡桃木镜面反光舞台上（左前三角钢琴暖金光、中后电贝斯琥珀光、右前小提琴冰蓝光），配 200 Hz 物理触键驱动的实时聚光灯光束呼吸与电影级摇臂/推拉运镜，全屏无任何顶部 HUD 弹窗遮挡。</li>
 </ol>
-<h3>真实 MuJoCo 物理全曲实测成绩（v3 终极版）</h3>
+<hr />
+<h2>三、200 Hz 真实 MuJoCo 物理全曲实测成绩（三件套终极版）</h2>
+<blockquote>
+<p><strong>统一严格验收门禁</strong>：每位乐手每只手独立考核 <code>命中率 ≥ 95.0%</code>、<code>±55 ms 节拍同步率 ≥ 95.0%</code>、<code>200 Hz 真实音频错音 ≤ 3</code>（全员通过方记为 <code>ALL_PASS = True</code>）。</p>
+</blockquote>
 <table>
 <thead>
 <tr>
-<th>测试曲目</th>
-<th style="text-align: right;">时长（渲染 / 乐谱）</th>
-<th style="text-align: right;">200 Hz 真物理音频错音</th>
-<th style="text-align: right;">帧级 Precision</th>
-<th style="text-align: right;">音符命中率 <code>NoteRec</code></th>
-<th style="text-align: right;">帧级 <code>F1</code>（<code>RP_F1</code>）</th>
-<th style="text-align: right;">绿键卡拍率</th>
-<th style="text-align: right;">机械臂法兰误差 / 最大帧步长</th>
-<th style="text-align: right;">手腕垂直抖动 <code>wz</code> / 手指角速度 <code>fdq</code></th>
-<th style="text-align: right;">单卡 H200 训练耗时</th>
+<th>乐队成员</th>
+<th style="text-align: right;">主动灵巧自由度</th>
+<th>物理接触机理</th>
+<th style="text-align: right;">乐谱总音符</th>
+<th style="text-align: right;">左手命中 / 卡拍率</th>
+<th style="text-align: right;">右手命中 / 卡拍率</th>
+<th style="text-align: right;">200 Hz 错音</th>
+<th style="text-align: right;">双 Panda 臂法兰误差 / 步长</th>
+<th style="text-align: right;">混音实测 RMS</th>
+<th style="text-align: center;">门禁结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Night Cruising</strong>（牛尾宪辅 · 完整高潮版）</td>
-<td style="text-align: right;"><code>49.27s / 49.30s</code></td>
-<td style="text-align: right;"><strong><code>0</code></strong>（327 次起音全对）</td>
-<td style="text-align: right;"><strong><code>99.92%</code></strong></td>
-<td style="text-align: right;"><strong><code>98.79%</code></strong>（327/331）</td>
-<td style="text-align: right;"><strong><code>93.92%</code></strong>（<code>92.60%</code>）</td>
-<td style="text-align: right;"><strong><code>99.2%</code></strong></td>
-<td style="text-align: right;"><strong><code>1.58 mm</code> / <code>2.85°/帧</code></strong></td>
-<td style="text-align: right;"><strong><code>1.84 cm</code> / <code>1.20 rad/s</code></strong></td>
-<td style="text-align: right;"><code>30.6 min</code></td>
+<td><strong>三角钢琴</strong>（Grand Piano）</td>
+<td style="text-align: right;"><code>46 DOF</code></td>
+<td>61 键铰链击键</td>
+<td style="text-align: right;"><code>368</code></td>
+<td style="text-align: right;"><strong><code>97.0% / 96.5%</code></strong></td>
+<td style="text-align: right;"><strong><code>97.8% / 97.8%</code></strong></td>
+<td style="text-align: right;"><strong><code>3</code></strong></td>
+<td style="text-align: right;"><code>18.5 mm</code> / <code>6.0°/帧</code></td>
+<td style="text-align: right;"><code>0.1571</code></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>拉弓小提琴</strong>（Bowed Violin）</td>
+<td style="text-align: right;"><code>47 DOF</code></td>
+<td>40 指板按弦 + 4 弧形弓轨耦合</td>
+<td style="text-align: right;"><code>93</code></td>
+<td style="text-align: right;"><strong><code>96.8% / 96.8%</code></strong></td>
+<td style="text-align: right;"><strong><code>96.8% / 96.8%</code></strong></td>
+<td style="text-align: right;"><strong><code>1</code></strong></td>
+<td style="text-align: right;"><code>17.0 mm</code> / <code>9.9°/帧</code></td>
+<td style="text-align: right;"><code>0.1016</code></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>电贝斯</strong>（Electric Bass）</td>
+<td style="text-align: right;"><code>46 DOF</code></td>
+<td>48 品丝按弦 + 4 琴桥拨弦耦合</td>
+<td style="text-align: right;"><code>104</code></td>
+<td style="text-align: right;"><strong><code>100.0% / 100.0%</code></strong></td>
+<td style="text-align: right;"><strong><code>100.0% / 100.0%</code></strong></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;"><strong><code>1.9 mm</code></strong> / <code>8.1°/帧</code></td>
+<td style="text-align: right;"><code>0.1028</code></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>三件套合奏总计</strong></td>
+<td style="text-align: right;"><strong><code>139 DOF</code> (+42 臂)</strong></td>
+<td><strong>全流程 200 Hz 真实刚体接触</strong></td>
+<td style="text-align: right;"><strong><code>565</code></strong></td>
+<td style="text-align: right;"><strong><code>96.8%–100.0%</code></strong></td>
+<td style="text-align: right;"><strong><code>96.8%–100.0%</code></strong></td>
+<td style="text-align: right;"><strong><code>4</code></strong></td>
+<td style="text-align: right;"><strong>零翻转平滑对接</strong></td>
+<td style="text-align: right;"><strong>均衡三声部</strong></td>
+<td style="text-align: center;"><strong><code>ALL_PASS</code></strong></td>
 </tr>
 </tbody>
-</table></div>
-<script>function toggleLang(){var h=document.documentElement,n=h.lang==='zh'?'en':'zh';h.lang=n;document.getElementById('langBtn').textContent=n==='en'?'EN | 中':'中 | EN';localStorage.setItem('demo-lang',n)}function toggleTheme(){var h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.getElementById('themeBtn').textContent=n==='dark'?'☀':'☾';localStorage.setItem('demo-theme',n)}(function(){var l=localStorage.getItem('demo-lang'),t=localStorage.getItem('demo-theme');if(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='en'?'EN | 中':'中 | EN'}if(t){document.documentElement.dataset.theme=t;document.getElementById('themeBtn').textContent=t==='dark'?'☀':'☾'}})();</script></body></html>
+</table>
+<h3>核心交付产物索引</h3>
+<ul>
+<li><strong>1080p 完整成片</strong>：call_of_silence_live_stage.mp4（<code>35,166,902</code> 字节 · <code>1920×1080 @ 30fps</code> H.264 CRF 19 + 256 kbps 200 Hz 实况音轨 · SHA-256 <code>9abb7ec3654a968fdbe95234bfc8bfc9c41f37503a43e986f5a33b0850997e09</code>）</li>
+<li><strong>200 Hz 实况音频</strong>：call_of_silence_live_stage.real_mujoco_200hz.mp3</li>
+<li><strong>舞台 8 帧总览图</strong>：call_of_silence_live_stage_strip.png</li>
+<li><strong>200 Hz 审计报告</strong>：audit_cos_v5_trio.json</li>
+</ul></div><script>function toggleLang(){var h=document.documentElement,n=h.lang==='zh'?'en':'zh';h.lang=n;document.getElementById('langBtn').textContent=n==='en'?'EN | 中':'中 | EN';localStorage.setItem('demo-lang',n)}function toggleTheme(){var h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;document.getElementById('themeBtn').textContent=n==='dark'?'☀':'☾';localStorage.setItem('demo-theme',n)}(function(){var l=localStorage.getItem('demo-lang'),t=localStorage.getItem('demo-theme');if(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='en'?'EN | 中':'中 | EN'}if(t){document.documentElement.dataset.theme=t;document.getElementById('themeBtn').textContent=t==='dark'?'☀':'☾'}})();</script></body></html>
