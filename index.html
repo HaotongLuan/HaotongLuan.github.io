@@ -25,13 +25,13 @@
 
     :root {
 
-      --bg:#eef4fb; --text:#222; --text-sub:#555; --text-muted:#888;
+      --bg:#ffffff; --text:#222; --text-sub:#555; --text-muted:#888;
 
       --text-dim:#999; --link:#268bd2; --border:#ddd; --border-strong:#222;
 
-      --topbar-border:#ccc; --photo-bg:#dce6f0; --photo-color:#aaa; --authors:#444;
+      --topbar-border:#ccc; --photo-bg:#f3f4f6; --photo-color:#aaa; --authors:#444;
 
-      --card-bg:rgba(255,255,255,0.6);
+      --card-bg:#fafbfc;
 
     }
 
@@ -53,7 +53,7 @@
 
       font-family:'Lato','Noto Sans SC','Microsoft YaHei',Verdana,Helvetica,sans-serif;
 
-      font-size:14px; line-height:1.6; color:var(--text); background:var(--bg);
+      font-size:16px; line-height:1.7; color:var(--text); background:var(--bg);
 
       padding:48px 24px 60px; max-width:1100px; margin:0 auto;
 
@@ -123,7 +123,7 @@
 
     .hero-info { flex:1; min-width:280px; }
 
-    .hero-info h1 { font-size:32px; font-weight:400; margin-bottom:2px; }
+    .hero-info h1 { font-size:36px; font-weight:400; margin-bottom:2px; }
 
     .hero-info .underline { border:none; border-top:1.5px solid var(--border-strong); margin:4px 0 10px; }
 
@@ -135,17 +135,17 @@
 
     .hero-links a { margin-right:10px; }
 
-    .focus-line { color:var(--text-muted); margin-top:8px; font-size:14px; }
+    .focus-line { color:var(--text-muted); margin-top:8px; font-size:15px; }
 
     section { margin-bottom:36px; }
 
     #gallery, #demo, #publications, #news, #education, #research-experience { scroll-margin-top:24px; }
 
-    section h2 { font-size:20px; font-weight:bold; margin-bottom:4px; }
+    section h2 { font-size:23px; font-weight:bold; margin-bottom:4px; }
 
     section .sec-rule { border:none; border-top:1px solid var(--border); margin-bottom:16px; }
 
-    section h3 { font-size:17px; font-weight:bold; margin:18px 0 4px; }
+    section h3 { font-size:19px; font-weight:bold; margin:18px 0 4px; }
 
     .gallery-showcase { margin-bottom:32px; }
 
@@ -163,11 +163,11 @@
 
     .gallery-caption > div { display:flex; flex-direction:column; gap:4px; flex:1; }
 
-    .gallery-title { font-weight:700; font-size:13.5px; line-height:1.35; color:var(--text); }
+    .gallery-title { font-weight:700; font-size:14.5px; line-height:1.35; color:var(--text); }
 
-    .gallery-desc { color:var(--text-sub); font-size:12px; line-height:1.5; }
+    .gallery-desc { color:var(--text-sub); font-size:13px; line-height:1.5; }
 
-    .gallery-meta { color:var(--text-muted); font-size:11.5px; margin-top:auto; padding-top:3px; }
+    .gallery-meta { color:var(--text-muted); font-size:12px; margin-top:auto; padding-top:3px; }
 
     .demo-showcase { margin-bottom:40px; }
 
@@ -197,7 +197,7 @@
 
     .pub-media img { display:block; width:100%; height:auto; max-height:320px; object-fit:contain; }
 
-    .pub-details { min-width:0; line-height:1.4; overflow-wrap:anywhere; }
+    .pub-details { min-width:0; line-height:1.5; overflow-wrap:anywhere; }
 
     /* A paper stays full-width until its figure is supplied. */
     .pub-details:only-child { grid-column:1 / -1; }
@@ -206,7 +206,7 @@
 
     .pub-authors { color:var(--authors); margin-bottom:4px; }
 
-    .pub-note { color:var(--text-muted); font-size:14px; margin-bottom:12px; }
+    .pub-note { color:var(--text-muted); font-size:15px; margin-bottom:12px; }
 
     .pub-venue { color:var(--text-sub); font-style:italic; }
 
@@ -236,7 +236,7 @@
 
     .news-heading h2 { margin-bottom:0; }
 
-    .news-toggle { font-size:14px; min-height:32px; flex-shrink:0; }
+    .news-toggle { font-size:15px; min-height:32px; flex-shrink:0; }
 
     .news-toggle:focus-visible { outline:2px solid var(--link); outline-offset:4px; }
 
@@ -276,9 +276,9 @@
 
     }
 
-    .tags { color:var(--text-muted); font-size:14px; margin-top:2px; }
+    .tags { color:var(--text-muted); font-size:15px; margin-top:2px; }
 
-    .entry-meta { color:var(--text-muted); font-size:14px; margin-top:2px; }
+    .entry-meta { color:var(--text-muted); font-size:15px; margin-top:2px; }
 
     .service-list { list-style:disc; padding-left:20px; }
 
@@ -294,7 +294,7 @@
     .globe-section .visitor-map { max-width:100%; margin:0 auto; }
     .globe-section #mapmyvisitors { display:block; margin:0 auto; }
 
-    footer { margin-top:48px; color:var(--text-dim); font-size:13px; text-align:center; }
+    footer { margin-top:48px; color:var(--text-dim); font-size:14px; text-align:center; }
 
     footer p { margin-bottom:2px; }
 
@@ -1356,7 +1356,7 @@
 
   <hr class="sec-rule">
 
-  <p class="en" style="text-align:center; margin-bottom:12px; color:var(--text-muted); font-size:14px;">
+  <p class="en" style="text-align:center; margin-bottom:12px; color:var(--text-muted); font-size:15px;">
 
     Total visitors: <span id="busuanzi_value_site_uv"></span> &middot;
 
@@ -1364,7 +1364,7 @@
 
   </p>
 
-  <p class="cn" style="text-align:center; margin-bottom:12px; color:var(--text-muted); font-size:14px;">
+  <p class="cn" style="text-align:center; margin-bottom:12px; color:var(--text-muted); font-size:15px;">
 
     总访客数: <span id="busuanzi_value_site_uv"></span> &middot;
 
