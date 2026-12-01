@@ -31,6 +31,8 @@
 
       --topbar-border:#ccc; --photo-bg:#dce6f0; --photo-color:#aaa; --authors:#444;
 
+      --card-bg:rgba(255,255,255,0.6);
+
     }
 
     [data-theme="dark"] {
@@ -40,6 +42,8 @@
       --text-dim:#666; --link:#5dade2; --border:#333; --border-strong:#d8d8d8;
 
       --topbar-border:#444; --photo-bg:#2a2a3e; --photo-color:#555; --authors:#aaa;
+
+      --card-bg:rgba(255,255,255,0.03);
 
     }
 
@@ -135,7 +139,7 @@
 
     section { margin-bottom:36px; }
 
-    #demo, #publications, #news, #education, #research-experience { scroll-margin-top:24px; }
+    #gallery, #demo, #publications, #news, #education, #research-experience { scroll-margin-top:24px; }
 
     section h2 { font-size:20px; font-weight:bold; margin-bottom:4px; }
 
@@ -143,6 +147,27 @@
 
     section h3 { font-size:17px; font-weight:bold; margin:18px 0 4px; }
 
+    .gallery-showcase { margin-bottom:40px; }
+
+    .gallery-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; align-items:stretch; }
+
+    .gallery-card { background:var(--card-bg); border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; margin:0; }
+
+    .gallery-photo-link { display:block; background:var(--photo-bg); aspect-ratio:4 / 4.5; overflow:hidden; }
+
+    .gallery-photo-link img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; transition:transform .25s ease; }
+
+    .gallery-photo-link:hover img { transform:scale(1.015); }
+
+    .gallery-caption { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+
+    .gallery-caption > div { display:flex; flex-direction:column; gap:6px; flex:1; }
+
+    .gallery-title { font-weight:700; font-size:15px; color:var(--text); }
+
+    .gallery-desc { color:var(--text-sub); font-size:13.5px; line-height:1.55; }
+
+    .gallery-meta { color:var(--text-muted); font-size:12.5px; margin-top:auto; padding-top:4px; }
 
     .demo-showcase { margin-bottom:40px; }
 
@@ -190,6 +215,8 @@
     @media (max-width:760px) {
 
       .pub-item { grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:32px; }
+
+      .gallery-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
 
       .demo-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
 
@@ -456,6 +483,56 @@
   </div>
 
 </div>
+
+<!-- ===== ACADEMIC GALLERY ===== -->
+
+<section id="gallery" class="gallery-showcase">
+
+  <h2 class="en">Academic Gallery</h2><h2 class="cn">学术留影</h2>
+
+  <hr class="sec-rule">
+
+  <div class="gallery-grid">
+
+    <figure class="gallery-card">
+      <a class="gallery-photo-link" href="photos/case2026-nancy-amato.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Nancy M. Amato">
+        <img src="photos/case2026-nancy-amato.jpg" alt="Haotong Luan with Prof. Nancy M. Amato at IEEE CASE 2026" loading="lazy">
+      </a>
+      <figcaption class="gallery-caption">
+        <div class="en">
+          <div class="gallery-title">Photo with Prof. Nancy M. Amato</div>
+          <div class="gallery-desc">Current President of the IEEE Robotics and Automation Society (IEEE RAS, 2026&ndash;2027); Director of the Siebel School of Computing and Data Science and Abel Bliss Professor of Engineering at the University of Illinois Urbana-Champaign (UIUC); IEEE Fellow.</div>
+          <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 &middot; Shenyang, China</div>
+        </div>
+        <div class="cn">
+          <div class="gallery-title">我与 Prof. Nancy M. Amato 的合照</div>
+          <div class="gallery-desc">IEEE 机器人与自动化学会（IEEE RAS）现任主席（2026&ndash;2027），伊利诺伊大学厄巴纳-香槟分校（UIUC）Siebel 计算与数据科学学院院长、Abel Bliss 讲席教授，IEEE Fellow。</div>
+          <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026 &middot; 中国沈阳</div>
+        </div>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery-card">
+      <a class="gallery-photo-link" href="photos/case2026-jong-shi-pang.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Jong-Shi Pang">
+        <img src="photos/case2026-jong-shi-pang.jpg" alt="Haotong Luan with Prof. Jong-Shi Pang at IEEE CASE 2026" loading="lazy">
+      </a>
+      <figcaption class="gallery-caption">
+        <div class="en">
+          <div class="gallery-title">Photo with Prof. Jong-Shi Pang</div>
+          <div class="gallery-desc">Member of the U.S. National Academy of Engineering (NAE); Epstein Family Chair and Distinguished Professor of Industrial and Systems Engineering at the University of Southern California (USC); IEEE CASE 2026 Keynote Speaker; John von Neumann Theory Prize &amp; George B. Dantzig Prize laureate.</div>
+          <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 (RAS SAC Lunch with Leaders) &middot; Shenyang, China</div>
+        </div>
+        <div class="cn">
+          <div class="gallery-title">我与 Prof. Jong-Shi Pang 的合照</div>
+          <div class="gallery-desc">美国国家工程院院士（NAE），南加州大学（USC）工业与系统工程系 Epstein 讲席杰出教授，IEEE CASE 2026 大会主旨报告人，约翰&middot;冯&middot;诺依曼理论奖（John von Neumann Theory Prize）及丹齐格奖得主。</div>
+          <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026（RAS SAC Lunch with Leaders）&middot; 中国沈阳</div>
+        </div>
+      </figcaption>
+    </figure>
+
+  </div>
+
+</section>
 
 <!-- ===== FEATURED DEMO ===== -->
 
