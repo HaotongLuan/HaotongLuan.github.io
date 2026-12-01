@@ -4,18 +4,18 @@
 <p>The final ensemble has <strong>139 dexterous control DOFs</strong>, 565 scored notes, a shared 150 BPM timeline, 1,385 policy steps, 200 Hz MuJoCo contact simulation, and 20 Hz policy updates. On a <strong>single H200</strong>, piano and keyboard-string fine-tuning crosses the strict per-hand gate in about <strong>4–5 minutes</strong>. The violin reaches its final result in about 5.3 minutes, while bass training takes about 17.2 minutes.</p>
 <h2>Key strategy</h2>
 <ol><li><strong>Shared score and clock.</strong> The symbolic score is aligned to a 0.05-second timeline. Every musician uses the same physical clock, so contacts and recorded audio remain synchronized.</li><li><strong>Instrument-specific kinematic priors.</strong> Fingering, fretting, bowing, and plucking plans are converted into analytical Jacobian reference trajectories without motion capture.</li><li><strong>Bounded residual control.</strong> The Actor only corrects the reference trajectory within a bounded residual range. For state \(s_t\), reference \(q_{\mathrm{ref}}\), and normalized action \(a_t\), the effective control is</li></ol>
-<div class="formula">\[u_t=\operatorname{clip}\left(q_{\mathrm{ref}}(t+1)+S_{\mathrm{res}}\odot a_t,\;q_{\min},\;q_{\max}ight),\qquad a_t\in[-1,1]^{N_{\mathrm{act}}}.\]</div>
+<div class="formula">\[u_t=\operatorname{clip}\left(q_{\mathrm{ref}}(t+1)+S_{\mathrm{res}}\odot a_t,\;q_{\min},\;q_{\max}\right),\qquad a_t\in[-1,1]^{N_{\mathrm{act}}}.\]</div>
 <h2>Differentiable world-model training</h2>
-<p>The world model learns the physical transition from the current state and the effective control target. With (s_t=(q_t,\dot q_t)), it predicts a residual transition rather than an unconstrained next state.</p>
-<div class="formula">\[\hat s_{t+1}=s_t+f_\psi\!\left(s_t,u_tight).\]</div>
+<p>The world model learns the physical transition from the current state and the effective control target. With \(s_t=(q_t,\dot q_t)\), it predicts a residual transition rather than an unconstrained next state.</p>
+<div class="formula">\[\hat s_{t+1}=s_t+f_\psi\!\left(s_t,u_t\right).\]</div>
 <p>The model is trained with a masked multi-step open-loop loss. Its own prediction is fed into the next step, which makes the learned dynamics useful for short-horizon imagination instead of only one-step regression.</p>
-<div class="formula">\[\mathcal L_{\mathrm{WM}}=\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{W-1}m_{b,k}\left\|\frac{\hat s_{b,k+1}-s^{\mathrm{real}}_{b,k+1}}{\max(\sigma_{\mathrm{out}},\,\epsilon)}ight\|_2^2.\]</div>
+<div class="formula">\[\mathcal L_{\mathrm{WM}}=\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{W-1}m_{b,k}\left\|\frac{\hat s_{b,k+1}-s^{\mathrm{real}}_{b,k+1}}{\max(\sigma_{\mathrm{out}},\,\epsilon)}\right\|_2^2.\]</div>
 <p>State integration, running statistics, differentiable forward kinematics, and contact rewards remain in FP32. MLP matrix operations use BF16 to keep the update fast while retaining stable physical gradients.</p>
 <h2>Actor-Critic BPTT</h2>
 <p>Each policy update samples physical states from replay, freezes the world-model parameters, and rolls out a 10–12 step differentiable imagination trajectory. The Actor receives gradients through the learned dynamics, fingertip or instrument kinematics, and physical contact rewards.</p>
 <div class="formula">\[\mathcal L_{\mathrm{Actor}}=-\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{H-1}\gamma^k\,r_\theta(\hat s_{b,k},a_{b,k})+\lambda_a\,\|a_{b,k}\|_2^2.\]</div>
 <p>The Critic is trained with bootstrapped TD(\(\lambda\)) targets so that the short-horizon Actor update still receives a value estimate for the continuation beyond the imagined window.</p>
-<div class="formula">\[G_k^{\lambda}=r_k+\gamma(1-d_k)\left[(1-\lambda)V_\phi(o_{k+1})+\lambda G_{k+1}^{\lambda}ight].\]</div>
+<div class="formula">\[G_k^{\lambda}=r_k+\gamma(1-d_k)\left[(1-\lambda)V_\phi(o_{k+1})+\lambda G_{k+1}^{\lambda}\right].\]</div>
 <h2>Physical contact strategies</h2>
 <ul><li><strong>Piano.</strong> A 46-DoF bimanual hand uses Viterbi ten-finger planning, analytical fingertip IK, asymmetric hinged-key contact rewards, and a continuous sweep guard for intermediate poses between 20 Hz policy frames.</li><li><strong>Bowed violin.</strong> A 47-DoF model couples 40 left-hand fingerboard contacts with four curved bow tracks. Critical damping and bounded bow-wrist residuals prevent neighboring-string scrape during bow reversal.</li><li><strong>Electric bass.</strong> A 46-DoF model couples 48 fret contacts with four bridge pluck triggers. Alternating fingerstyle actions and acceleration regularization keep the bass line stable.</li></ul>
 <h2>Hard-example mining and acceptance</h2>
@@ -27,22 +27,22 @@
 <p>最终三件套包含三台双臂机器人、6 只 Wuji Hand 2.2 灵巧手、6 条 7 轴 Franka Panda 机械臂和 <strong>139 个灵巧控制自由度</strong>。全曲时长 69.20 秒，对应 1,385 个策略控制步和 565 个总音符。MuJoCo 以 200 Hz 运行物理接触，策略以 20 Hz 更新。</p>
 <p>训练速度方面，单张 H200 上钢琴和弦乐的激光精调约 <strong>4–5 分钟</strong>即可通过逐手门禁，小提琴约 5.3 分钟，电贝斯约 17.2 分钟。速度来自短视界可微想象、紧凑网络、在线经验回放、真实物理难例挖掘和分阶段验收。</p>
 <h2>一、统一时间轴与乐器专属先验</h2>
-<p>原曲为 F# 小调、150 BPM。系统把乐谱映射到统一的 0.05 秒时间轴，三位乐手共享同一物理时钟。钢琴使用十指 Viterbi 指法规划，小提琴使用指板按弦与弧形弓轨规划，电贝斯使用换把品位与交替拨弦规划。随后利用解析雅可比 IK，在不依赖动捕的情况下生成参考轨迹 (q_{\mathrm{ref}}(t))。</p>
+<p>原曲为 F# 小调、150 BPM。系统把乐谱映射到统一的 0.05 秒时间轴，三位乐手共享同一物理时钟。钢琴使用十指 Viterbi 指法规划，小提琴使用指板按弦与弧形弓轨规划，电贝斯使用换把品位与交替拨弦规划。随后利用解析雅可比 IK，在不依赖动捕的情况下生成参考轨迹 \(q_{\mathrm{ref}}(t)\)。</p>
 <h2>二、有界残差控制</h2>
 <p>参考轨迹负责提供稳定的几何动作，策略只学习对真实接触误差的有限修正。对归一化动作 \(a_t\in[-1,1]^{N_{\mathrm{act}}}\)，实际控制目标为</p>
-<div class="formula">\[u_t=\operatorname{clip}\left(q_{\mathrm{ref}}(t+1)+S_{\mathrm{res}}\odot a_t,\;q_{\min},\;q_{\max}ight).\]</div>
+<div class="formula">\[u_t=\operatorname{clip}\left(q_{\mathrm{ref}}(t+1)+S_{\mathrm{res}}\odot a_t,\;q_{\min},\;q_{\max}\right).\]</div>
 <p>这种设计把策略的学习重点放在琴键弹簧、琴弦/弓毛反弹、拨弦接触和执行器延迟等动力学补偿上，同时限制手腕和手指的无意义大幅运动。</p>
 <h2>三、可微世界模型</h2>
 <p>世界模型学习真实 MuJoCo 的状态转移。状态 \(s_t=(q_t,\dot q_t)\)，模型预测状态增量</p>
-<div class="formula">\[\hat s_{t+1}=s_t+f_\psi\!\left(s_t,u_tight).\]</div>
+<div class="formula">\[\hat s_{t+1}=s_t+f_\psi\!\left(s_t,u_t\right).\]</div>
 <p>训练使用多步开环自回归损失，而不是只拟合单步误差。模型会把自己的预测继续输入下一步，因而能够支撑 Actor 的短视界 BPTT。</p>
-<div class="formula">\[\mathcal L_{\mathrm{WM}}=\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{W-1}m_{b,k}\left\|\frac{\hat s_{b,k+1}-s^{\mathrm{real}}_{b,k+1}}{\max(\sigma_{\mathrm{out}},\,\epsilon)}ight\|_2^2.\]</div>
+<div class="formula">\[\mathcal L_{\mathrm{WM}}=\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{W-1}m_{b,k}\left\|\frac{\hat s_{b,k+1}-s^{\mathrm{real}}_{b,k+1}}{\max(\sigma_{\mathrm{out}},\,\epsilon)}\right\|_2^2.\]</div>
 <p>MLP 矩阵运算采用 BF16，模型状态、运行统计量、可微正运动学和物理奖励保持 FP32，减少多步展开中的精度漂移。</p>
 <h2>四、Actor-Critic BPTT 训练</h2>
 <p>每轮从真实物理经验池抽取状态，在冻结世界模型参数的条件下展开 10–12 步可微想象轨迹。策略动作经过世界模型、指尖/弓毛/拨弦正运动学和物理接触奖励后，梯度沿时间反向传播。</p>
 <div class="formula">\[\mathcal L_{\mathrm{Actor}}=-\frac{1}{B}\sum_{b=1}^{B}\sum_{k=0}^{H-1}\gamma^k r_\theta(\hat s_{b,k},a_{b,k})+\lambda_a\|a_{b,k}\|_2^2.\]</div>
 <p>Critic 使用 TD(λ) 目标估计想象窗口之外的价值</p>
-<div class="formula">\[G_k^{\lambda}=r_k+\gamma(1-d_k)\left[(1-\lambda)V_\phi(o_{k+1})+\lambda G_{k+1}^{\lambda}ight].\]</div>
+<div class="formula">\[G_k^{\lambda}=r_k+\gamma(1-d_k)\left[(1-\lambda)V_\phi(o_{k+1})+\lambda G_{k+1}^{\lambda}\right].\]</div>
 <h2>五、三种乐器的物理接触策略</h2>
 <ul><li><strong>钢琴</strong>：46 DOF 双手，Viterbi 十指指法、解析指尖 IK、非对称铰链琴键奖励，以及帧间 sweep guard，避免手指在 20 Hz 帧间扫到相邻黑键。</li><li><strong>拉弓小提琴</strong>：47 DOF，40 个左手指板按弦点与 4 条弧形弓轨耦合，使用临界阻尼和受限弓腕残差抑制换弦、反弓时的邻弦擦响。</li><li><strong>电贝斯</strong>：46 DOF，48 个品丝按弦点与 4 个琴桥拨弦触发器耦合，结合交替指弹和加速度正则保持低音线稳定。</li></ul>
 <h2>六、难例挖掘与 200 Hz 严格验收</h2>
