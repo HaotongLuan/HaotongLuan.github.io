@@ -11,7 +11,7 @@ Third-year automation undergraduate focusing on underactuated robotic grippers a
 \cvsection{Edu}{cation}
 \cventry{Shenzhen Technology University -- Future Technology School}{Shenzhen, China}{B.Eng. in Automation -- Third-year Undergraduate}{Sep. 2024 -- Present}
 \begin{itemize}
-  \item GPA: 84.17/100. Research focus: underactuated grippers, environment-adaptive robotic hands, and mechanism design.
+  \item GPA: 84.17/100.
 \end{itemize}
 \vspace{3pt}
 \cventry{Tsinghua University \textbar\ Shenzhen X-Institute}{Shenzhen, China}{P-SRT Program -- Joint Training in Underactuated Robotics}{Sep. 2025 -- Feb. 2026}
@@ -22,7 +22,8 @@ Third-year automation undergraduate focusing on underactuated robotic grippers a
 \cvsection{Res}{earch Experience}
 \cventry{World-Model \& RL Control for High-DOF Dexterous Hands (Wuji Hand 2.2)\enspace{\normalfont\fontsize{8.5}{10}\selectfont\href{https://haotongluan.github.io/demos/call-of-silence-live-stage.mp4}{[Video]}}}{Shenzhen, China}{Lead Researcher -- 139-DOF Chamber-Band Policy Learning (Piano, Bowed Violin, Electric Bass)}{Nov. 2026}
 \begin{itemize}
-  \item Built a motion-capture-free MuJoCo (200 Hz) world-model and residual Actor-Critic BPTT framework with differentiable FK, contact surrogates, and hard-mining, achieving 69.2 s zero-drift trio performance across grand piano, bowed violin, and electric bass ($\ge 96.5\%$ per-hand accuracy; F1 = 1.000 with zero 200 Hz errors on electric bass).
+  \item Built a motion-capture-free MuJoCo (200 Hz) closed-loop framework combining analytic-Jacobian IK references, a Markovian dynamics world model, and bounded residual Actor-Critic BPTT via differentiable FK for fast single-GPU fine-tuning.
+  \item Designed differentiable contact surrogates, inter-frame sweep-guard, and 200 Hz hard-mining, achieving 69.2 s zero-drift performance across piano, bowed violin, and electric bass ($\ge 96.5\%$ per-hand accuracy; F1 = 1.000, zero errors on bass).
 \end{itemize}
 \vspace{3pt}
 \cventry{Shenzhen X-Institute, Tsinghua University}{Shenzhen, China}{P-SRT Researcher -- Underactuated Robotic Grippers}{Sep. 2025 -- Feb. 2026}
@@ -59,7 +60,10 @@ Third-year automation undergraduate focusing on underactuated robotic grippers a
 \cvpub{PR1}{SAGE-LabBench: A Hierarchical Benchmark for Bimanual Manipulation in Scientific Laboratory Workflows}{Hongtao Zhang, Yili Tang, Jiarui Li, Zhangrui Zhao, Qing Hu, Yuan Gao, Haoxiang Ma, \self, Chaojian Shi, Quanli Xuan, Jiankun Ren, Xinyi Ye, Jin Dai, Yunsong Zhou, Dongzhan Zhou, Dong Wang, Zhigang Wang, Xing Gao, Kailin Li, Yang Li, Zhaoyang Lyu, Xiaoxu Xu, Xinyu Zhan, Yuxiang Zhou, Liqun He, Ziyan He, Jiaqi Liu, Weinan Zhang, Jiafei Cao, Bin Zhao}{arXiv:2612.01851}{Dec. 2026; Technical Report (Shanghai AI Laboratory); Core Contributor. \href{https://arxiv.org/pdf/2612.01851}{[PDF]}\enspace\href{https://arxiv.org/abs/2612.01851}{[arXiv]}\enspace DOI: \href{https://doi.org/10.48550/arXiv.2612.01851}{10.48550/arXiv.2612.01851}.}
 
 \cvsection{Pat}{ents Pending}
-\textbf{1 invention patent} and \textbf{2 utility model patents} filed and under review.
+\begin{itemize}
+  \item \textbf{Invention Patent (Under Review)}: Semi-Peaucellier underactuated robotic hand leveraging a semi-Peaucellier straight-line linkage for precise linear parallel pinching and passive adaptive grasping.
+  \item \textbf{Utility Model Patent (Under Review)}: DPS Hand underactuated gripper integrating dual-parallelogram linkages, slot-guided sliding, and passive elasticity for linear pinching, adaptive enveloping, and environmental scooping.
+\end{itemize}
 
 \cvsection{Hon}{ors \& Awards}
 \cvrow{2026}{\textbf{NeurIPS 2026 Financial Assistance Award}, full conference and workshop registration plus hotel accommodation in Sydney.}
