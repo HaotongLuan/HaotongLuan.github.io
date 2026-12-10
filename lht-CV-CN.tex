@@ -11,7 +11,7 @@
 \cvheader{栾}{皓童}{中国深圳}
 
 \cvsection{研究}{概况}
-自动化专业大三本科生，研究方向为欠驱动机器人手、环境自适应抓取与机器人机构设计。科研经历涵盖机械夹爪开发、机械臂视觉伺服控制与硬件原型设计，关注 VLA、WAM 在机器人可靠操作中的应用。
+自动化专业大三本科生，研究方向涵盖高自由度灵巧手学习控制（世界模型与残差强化学习）、欠驱动机器人手、环境自适应抓取及多模态大模型可信推理。科研经历涵盖基于可微物理的策略训练、机械夹爪开发与硬件原型设计，关注 VLA、WAM 在机器人可靠操作中的应用。
 
 \cvsection{教育}{背景}
 \cventry{深圳技术大学未来技术学院}{中国深圳}{自动化专业，工学学士在读（大三）}{2024.09 -- 至今}
@@ -25,6 +25,12 @@
 \end{itemize}
 
 \cvsection{科研}{经历}
+\cventry{高自由度灵巧手世界模型与强化学习控制（Wuji Hand 2.2）}{中国深圳}{核心算法研究：46–49 主动自由度双灵巧手操作策略训练}{2026.11}
+\begin{itemize}
+  \item 针对高维双灵巧手复杂演奏任务缺乏真机动捕数据的难题，构建“解析雅可比 IK 参考轨迹 + 马尔可夫世界模型 + 有界残差 Actor-Critic BPTT”闭环训练框架；在真实 MuJoCo（200 Hz 物理仿真 / 20 Hz 控制）中以多步自回归开环损失训练动力学世界模型，并结合亚纳米级可微正运动学（误差 $< 5 \times 10^{-8}\ \mathrm{m}$）向策略直接反传解析梯度。
+  \item 设计分乐器可微物理接触代理奖励、三中点插值扫键防护与 200 Hz 难例过采样（Hard-Mining）机制，实现钢琴、拉弓小提琴、电贝斯与架子鼓等长时程零漂移（69.2 s）高精度演奏（每手音符命中率与节拍同步率均 $\ge 96.5\%$，电贝斯与架子鼓达成 F1 = 1.000 且 200 Hz 零错音）。
+\end{itemize}
+\vspace{3pt}
 \cventry{深圳 X-Institute，清华大学}{中国深圳}{P-SRT 研究者：欠驱动机器人夹爪}{2025.09 -- 2026.02}
 \begin{itemize}
   \item 在张文增副教授指导下，独立提出双滑块自适应夹爪构想，开展机构分析与可行性研究。
@@ -51,6 +57,12 @@
 \cvsubsection{预印本 / 技术报告（Preprints）}
 \cvpub{PR1}{SAGE-LabBench: A Hierarchical Benchmark for Bimanual Manipulation in Scientific Laboratory Workflows}{Hongtao Zhang, Yili Tang, Jiarui Li, Zhangrui Zhao, Qing Hu, Yuan Gao, Haoxiang Ma, \self, Chaojian Shi, Quanli Xuan, Jiankun Ren, Xinyi Ye, Jin Dai, Yunsong Zhou, Dongzhan Zhou, Dong Wang, Zhigang Wang, Xing Gao, Kailin Li, Yang Li, Zhaoyang Lyu, Xiaoxu Xu, Xinyu Zhan, Yuxiang Zhou, Liqun He, Ziyan He, Jiaqi Liu, Weinan Zhang, Jiafei Cao, Bin Zhao}{arXiv:2612.01851}{2026.12；技术报告（上海人工智能实验室）；Core Contributor。\href{https://arxiv.org/pdf/2612.01851}{[PDF]}\enspace\href{https://arxiv.org/abs/2612.01851}{[arXiv]}\enspace DOI：\href{https://doi.org/10.48550/arXiv.2612.01851}{10.48550/arXiv.2612.01851}。}
 
+\cvsubsection{预投稿论文}
+\cvpub{M1}{MetricSwap: Adaptive Demonstration Refinement for Visual In-Context Learning}{\self\textit{~et~al.}}{CVPR 2027（在审）}{第一作者。提出免训练视觉上下文示例重排方法，利用支持集正则化协方差与竞争类原型对比对检索示例执行受限单次交换，在固定预算内提升 7 个 VLM 主干在 4,915 条跨基准查询上的宏平均准确率。}
+\cvpub{M2}{Underactuated Robotic Hands and Grippers: Contact-Conditioned Mechanisms, Grasping Modes, and Performance Evaluation}{\self\textit{~et~al.}}{Nature Mechanical Engineering（在审）}{第一作者。系统梳理截至 2026 年的物理欠驱动手与夹爪六类机构家族，构建统一的 S0--S5 接触状态抓取循环框架，并提出跨机制设计规律与可比性能最小报告标准。}
+\cvpub{M3}{EpiLog: Can Streaming VLMs Remember Without Forgetting How to See?}{\self\textit{~et~al.}}{ACL 2027（预投稿）}{第一作者。针对固定 token 预算下流式视频大模型长程记忆遗忘与 OOD 视觉退化的矛盾，设计冻结 System 1 视觉主干与轻量 System 2 稀疏文本账本的双进程隔离架构及解耦 PoE 融合，在 OVO-Bench 与零样本 StreamingBench 上取得 SOTA。}
+\cvpub{M4}{Model-Based Residual Policy Learning with Differentiable Kinematics for High-DOF Dexterous Musical Manipulation}{\self}{Wuji Hand 2.2（在研项目 / 预投稿）}{核心研究者。基于 MuJoCo 200 Hz 可微世界模型与短视界残差 Actor-Critic BPTT，结合物理接触代理奖励与难例过采样，无需动捕即可训练双 Wuji Hand 2.2 灵巧手完成钢琴、小提琴、贝斯与架子鼓 69.2 s 零漂移精准合奏。}
+
 \cvsection{在申}{专利}
 \textbf{1 项发明专利}及\textbf{2 项实用新型专利}已申请，审查中。
 
@@ -65,5 +77,5 @@
 \cvsection{学术}{服务}
 \cvrow{2026}{\textbf{会议审稿人}，IEEE-RAS International Conference on Humanoid Robots（Humanoids），人形机器人顶会。}
 \cvrow{2026}{\textbf{会议审稿人}，IEEE/RSJ International Conference on Intelligent Robots and Systems（IROS），机器人顶会。}
-\cvrow{2026}{\textbf{NeurIPS Workshop 审稿人}，IAB @ NeurIPS 2026 Workshop。}
+\cvrow{2026}{\textbf{会议审稿人}，IAB @ NeurIPS 2026 Workshop。}
 \end{document}
