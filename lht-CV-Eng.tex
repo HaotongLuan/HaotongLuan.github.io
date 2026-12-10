@@ -22,8 +22,7 @@ Third-year automation undergraduate researching model-based RL, world models, re
 \cvsection{Res}{earch Experience}
 \cventry{World-Model \& RL Control for High-DOF Dexterous Hands (Wuji Hand 2.2)}{Shenzhen, China}{Lead Researcher -- Dual 46–49 DOF Dexterous Policy Learning}{Nov. 2026}
 \begin{itemize}
-  \item Built a motion-capture-free closed-loop framework combining analytic-Jacobian IK references, a Markovian dynamics world model (multi-step open-loop rollout loss in 200 Hz MuJoCo / 20 Hz control), and bounded residual Actor-Critic BPTT using sub-nanometer differentiable forward kinematics ($< 5 \times 10^{-8}\ \mathrm{m}$).
-  \item Designed instrument-specific differentiable contact surrogate rewards, 3-midpoint sweep-guard regularization, and 200 Hz failure hard-mining, achieving 69.2 s zero-drift ensemble performance across piano, bowed violin, electric bass, and drums ($\ge 96.5\%$ per-hand note/beat accuracy; F1 = 1.000 with zero 200 Hz errors on bass and drums).
+  \item Built a motion-capture-free MuJoCo (200 Hz) world-model and residual Actor-Critic BPTT framework with differentiable FK, contact surrogates, and hard-mining, achieving 69.2 s zero-drift multi-instrument dexterous performance ($\ge 96.5\%$ per-hand accuracy; F1 = 1.000 with zero 200 Hz errors on bass and drums).
 \end{itemize}
 \vspace{3pt}
 \cventry{Shenzhen X-Institute, Tsinghua University}{Shenzhen, China}{P-SRT Researcher -- Underactuated Robotic Grippers}{Sep. 2025 -- Feb. 2026}
