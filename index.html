@@ -149,6 +149,24 @@
 
     .gallery-showcase { margin-bottom:32px; }
 
+    .moments-summary { display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; list-style:none; border-bottom:1px solid var(--border); padding-bottom:4px; }
+
+    .moments-summary::-webkit-details-marker { display:none; }
+
+    .moments-summary:focus-visible { outline:2px solid var(--link); outline-offset:4px; }
+
+    .moments-summary h2 { margin-bottom:0; display:flex; align-items:center; gap:8px; }
+
+    .moments-chevron { font-size:16px; color:var(--text-muted); transition:transform .2s ease; display:inline-block; }
+
+    .moments-collapse[open] .moments-chevron { transform:rotate(90deg); }
+
+    .moments-hint { color:var(--link); font-size:15px; flex-shrink:0; }
+
+    .moments-summary:hover .moments-hint { text-decoration:underline; }
+
+    .moments-collapse[open] .gallery-grid { margin-top:16px; }
+
     .gallery-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; align-items:stretch; }
 
     .gallery-card { background:var(--card-bg); border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; margin:0; }
@@ -493,39 +511,6 @@
   </div>
 
 </div>
-
-<!-- ===== FEATURED DEMO ===== -->
-
-<section id="demo" class="demo-showcase">
-
-  <h2 class="en">Featured Demo</h2><h2 class="cn">最新演示</h2>
-
-  <hr class="sec-rule">
-
-  <div class="demo-grid">
-
-    <a class="demo-video-link" href="demo-wuji-piano.html" aria-label="Open the full Call of Silence chamber band demo">
-      <video class="demo-video" src="demos/call-of-silence-live-stage.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
-    </a>
-
-    <div class="demo-summary">
-      <div class="en">
-        <h3>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — Call of Silence</h3>
-        <p>Three bimanual robotic musicians coordinate six Wuji Hand 2.2 hands across piano, bowed violin, and electric bass under real 200 Hz MuJoCo contact physics.</p>
-        <p class="demo-metrics">On a single H200 with 200 Hz physics and 1,385 control steps, piano and string fine-tuning crosses the strict per-hand gate in about 4–5 minutes. The full ensemble records four total wrong notes.</p>
-        <a class="demo-more" href="demo-wuji-piano.html">View the full introduction and demo &rarr;</a>
-      </div>
-      <div class="cn">
-        <h3>基于多机双灵巧手（Wuji Hand 2.2）的真实物理室内乐队合奏控制：《Call of Silence》</h3>
-        <p>三台双臂机器人使用 6 只 Wuji Hand 2.2 灵巧手，在钢琴、小提琴和电贝斯上进行真实物理合奏控制。</p>
-        <p class="demo-metrics">单张 H200 采用 200 Hz 真实物理和 1,385 个控制步，钢琴与弦乐精调约 4–5 分钟即可通过逐手门禁；三件套合奏全曲仅 4 处误触。</p>
-        <a class="demo-more" href="demo-wuji-piano.html">查看完整介绍和 Demo &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-
-</section>
 
 <!-- ===== PUBLICATIONS EN ===== -->
 
@@ -907,74 +892,6 @@
 
 </div>
 
-<!-- ===== MOMENTS ===== -->
-
-<section id="moments" class="gallery-showcase">
-
-  <h2 class="en">Moments</h2><h2 class="cn">学术瞬间</h2>
-
-  <hr class="sec-rule">
-
-  <div class="gallery-grid">
-
-    <figure class="gallery-card">
-      <a class="gallery-photo-link" href="photos/case2026-nancy-amato.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Nancy M. Amato">
-        <img src="photos/case2026-nancy-amato.jpg" alt="Haotong Luan with Prof. Nancy M. Amato at IEEE CASE 2026" loading="lazy">
-      </a>
-      <figcaption class="gallery-caption">
-        <div class="en">
-          <div class="gallery-title">Photo with Prof. Nancy M. Amato</div>
-          <div class="gallery-desc">Current President of the IEEE Robotics and Automation Society (IEEE RAS, 2026&ndash;2027); Director of the Siebel School of Computing and Data Science and Abel Bliss Professor of Engineering at the University of Illinois Urbana-Champaign (UIUC); IEEE Fellow.</div>
-          <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 (RAS Young Professionals Lunch) &middot; Shenyang, China</div>
-        </div>
-        <div class="cn">
-          <div class="gallery-title">我与 Prof. Nancy M. Amato 的合照</div>
-          <div class="gallery-desc">IEEE 机器人与自动化学会（IEEE RAS）现任主席（2026&ndash;2027），伊利诺伊大学厄巴纳-香槟分校（UIUC）Siebel 计算与数据科学学院院长、Abel Bliss 讲席教授，IEEE Fellow。</div>
-          <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026（RAS Young Professionals Lunch）&middot; 中国沈阳</div>
-        </div>
-      </figcaption>
-    </figure>
-
-    <figure class="gallery-card">
-      <a class="gallery-photo-link" href="photos/case2026-jong-shi-pang.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Jong-Shi Pang">
-        <img src="photos/case2026-jong-shi-pang.jpg" alt="Haotong Luan with Prof. Jong-Shi Pang at IEEE CASE 2026" loading="lazy">
-      </a>
-      <figcaption class="gallery-caption">
-        <div class="en">
-          <div class="gallery-title">Photo with Prof. Jong-Shi Pang</div>
-          <div class="gallery-desc">Member of the U.S. National Academy of Engineering (NAE); Epstein Family Chair and Distinguished Professor of Industrial and Systems Engineering at the University of Southern California (USC); IEEE CASE 2026 Keynote Speaker; John von Neumann Theory Prize &amp; George B. Dantzig Prize laureate.</div>
-          <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 (RAS Young Professionals Lunch) &middot; Shenyang, China</div>
-        </div>
-        <div class="cn">
-          <div class="gallery-title">我与 Prof. Jong-Shi Pang 的合照</div>
-          <div class="gallery-desc">美国国家工程院院士（NAE），南加州大学（USC）工业与系统工程系 Epstein 讲席杰出教授，IEEE CASE 2026 大会主旨报告人，约翰&middot;冯&middot;诺依曼理论奖（John von Neumann Theory Prize）及丹齐格奖得主。</div>
-          <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026（RAS Young Professionals Lunch）&middot; 中国沈阳</div>
-        </div>
-      </figcaption>
-    </figure>
-
-    <figure class="gallery-card">
-      <a class="gallery-photo-link" href="photos/zexiang-li.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Zexiang Li">
-        <img src="photos/zexiang-li.jpg" alt="Haotong Luan with Prof. Zexiang Li" loading="lazy" style="object-position:center 15%;">
-      </a>
-      <figcaption class="gallery-caption">
-        <div class="en">
-          <div class="gallery-title">Photo with Prof. Zexiang Li</div>
-          <div class="gallery-desc">Professor of Electronic and Computer Engineering at the Hong Kong University of Science and Technology (HKUST); IEEE Fellow; 2019 IEEE Robotics and Automation Award laureate; Founder of XbotPark and Shenzhen InnoX Academy; Co-founder/early mentor of DJI and Googol Technology.</div>
-          <div class="gallery-meta">December 2, 2026 &middot; Student Entrepreneurship Park, Shenzhen Technology University</div>
-        </div>
-        <div class="cn">
-          <div class="gallery-title">我与李泽湘教授的合照</div>
-          <div class="gallery-desc">香港科技大学（HKUST）电子与计算机工程学系教授，IEEE Fellow，2019 年 IEEE 机器人与自动化奖得主；XbotPark 机器人基地与深圳科创学院创始人，大疆创新（DJI）、固高科技等硬科技企业联合创始人/早期导师。</div>
-          <div class="gallery-meta">2026 年 12 月 2 日 &middot; 深圳技术大学学生创业园</div>
-        </div>
-      </figcaption>
-    </figure>
-
-  </div>
-
-</section>
-
 <div id="education">
 
 <!-- ===== EDUCATION EN ===== -->
@@ -1332,6 +1249,114 @@
     <li><span>第十五届"挑战杯"大学生创业计划竞赛校赛 优秀奖</span><span class="award-year">2025</span></li>
 
   </ul>
+
+</section>
+
+<!-- ===== FEATURED DEMO ===== -->
+
+<section id="demo" class="demo-showcase">
+
+  <h2 class="en">Featured Demo</h2><h2 class="cn">最新演示</h2>
+
+  <hr class="sec-rule">
+
+  <div class="demo-grid">
+
+    <a class="demo-video-link" href="demo-wuji-piano.html" aria-label="Open the full Call of Silence chamber band demo">
+      <video class="demo-video" src="demos/call-of-silence-live-stage.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+    </a>
+
+    <div class="demo-summary">
+      <div class="en">
+        <h3>Real-Physics Multi-Robot Chamber Band with Wuji Hand 2.2 — Call of Silence</h3>
+        <p>Three bimanual robotic musicians coordinate six Wuji Hand 2.2 hands across piano, bowed violin, and electric bass under real 200 Hz MuJoCo contact physics.</p>
+        <p class="demo-metrics">On a single H200 with 200 Hz physics and 1,385 control steps, piano and string fine-tuning crosses the strict per-hand gate in about 4–5 minutes. The full ensemble records four total wrong notes.</p>
+        <a class="demo-more" href="demo-wuji-piano.html">View the full introduction and demo &rarr;</a>
+      </div>
+      <div class="cn">
+        <h3>基于多机双灵巧手（Wuji Hand 2.2）的真实物理室内乐队合奏控制：《Call of Silence》</h3>
+        <p>三台双臂机器人使用 6 只 Wuji Hand 2.2 灵巧手，在钢琴、小提琴和电贝斯上进行真实物理合奏控制。</p>
+        <p class="demo-metrics">单张 H200 采用 200 Hz 真实物理和 1,385 个控制步，钢琴与弦乐精调约 4–5 分钟即可通过逐手门禁；三件套合奏全曲仅 4 处误触。</p>
+        <a class="demo-more" href="demo-wuji-piano.html">查看完整介绍和 Demo &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== MOMENTS ===== -->
+
+<section id="moments" class="gallery-showcase">
+
+  <details class="moments-collapse">
+
+    <summary class="moments-summary">
+      <h2 class="en"><span class="moments-chevron" aria-hidden="true">&#9656;</span>Moments</h2>
+      <h2 class="cn"><span class="moments-chevron" aria-hidden="true">&#9656;</span>学术瞬间</h2>
+      <span class="moments-hint en">Click to view photos (3)</span>
+      <span class="moments-hint cn">点击查看照片（3 张）</span>
+    </summary>
+
+    <div class="gallery-grid">
+
+      <figure class="gallery-card">
+        <a class="gallery-photo-link" href="photos/case2026-nancy-amato.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Nancy M. Amato">
+          <img src="photos/case2026-nancy-amato.jpg" alt="Haotong Luan with Prof. Nancy M. Amato at IEEE CASE 2026" loading="lazy">
+        </a>
+        <figcaption class="gallery-caption">
+          <div class="en">
+            <div class="gallery-title">Photo with Prof. Nancy M. Amato</div>
+            <div class="gallery-desc">Current President of the IEEE Robotics and Automation Society (IEEE RAS, 2026&ndash;2027); Director of the Siebel School of Computing and Data Science and Abel Bliss Professor of Engineering at the University of Illinois Urbana-Champaign (UIUC); IEEE Fellow.</div>
+            <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 (RAS Young Professionals Lunch) &middot; Shenyang, China</div>
+          </div>
+          <div class="cn">
+            <div class="gallery-title">我与 Prof. Nancy M. Amato 的合照</div>
+            <div class="gallery-desc">IEEE 机器人与自动化学会（IEEE RAS）现任主席（2026&ndash;2027），伊利诺伊大学厄巴纳-香槟分校（UIUC）Siebel 计算与数据科学学院院长、Abel Bliss 讲席教授，IEEE Fellow。</div>
+            <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026（RAS Young Professionals Lunch）&middot; 中国沈阳</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card">
+        <a class="gallery-photo-link" href="photos/case2026-jong-shi-pang.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Jong-Shi Pang">
+          <img src="photos/case2026-jong-shi-pang.jpg" alt="Haotong Luan with Prof. Jong-Shi Pang at IEEE CASE 2026" loading="lazy">
+        </a>
+        <figcaption class="gallery-caption">
+          <div class="en">
+            <div class="gallery-title">Photo with Prof. Jong-Shi Pang</div>
+            <div class="gallery-desc">Member of the U.S. National Academy of Engineering (NAE); Epstein Family Chair and Distinguished Professor of Industrial and Systems Engineering at the University of Southern California (USC); IEEE CASE 2026 Keynote Speaker; John von Neumann Theory Prize &amp; George B. Dantzig Prize laureate.</div>
+            <div class="gallery-meta">August 19, 2026 &middot; IEEE CASE 2026 (RAS Young Professionals Lunch) &middot; Shenyang, China</div>
+          </div>
+          <div class="cn">
+            <div class="gallery-title">我与 Prof. Jong-Shi Pang 的合照</div>
+            <div class="gallery-desc">美国国家工程院院士（NAE），南加州大学（USC）工业与系统工程系 Epstein 讲席杰出教授，IEEE CASE 2026 大会主旨报告人，约翰&middot;冯&middot;诺依曼理论奖（John von Neumann Theory Prize）及丹齐格奖得主。</div>
+            <div class="gallery-meta">2026 年 8 月 19 日 &middot; IEEE CASE 2026（RAS Young Professionals Lunch）&middot; 中国沈阳</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-card">
+        <a class="gallery-photo-link" href="photos/zexiang-li.jpg" target="_blank" rel="noopener" aria-label="View full photo with Prof. Zexiang Li">
+          <img src="photos/zexiang-li.jpg" alt="Haotong Luan with Prof. Zexiang Li" loading="lazy" style="object-position:center 15%;">
+        </a>
+        <figcaption class="gallery-caption">
+          <div class="en">
+            <div class="gallery-title">Photo with Prof. Zexiang Li</div>
+            <div class="gallery-desc">Professor of Electronic and Computer Engineering at the Hong Kong University of Science and Technology (HKUST); IEEE Fellow; 2019 IEEE Robotics and Automation Award laureate; Founder of XbotPark and Shenzhen InnoX Academy; Co-founder/early mentor of DJI and Googol Technology.</div>
+            <div class="gallery-meta">December 2, 2026 &middot; Student Entrepreneurship Park, Shenzhen Technology University</div>
+          </div>
+          <div class="cn">
+            <div class="gallery-title">我与李泽湘教授的合照</div>
+            <div class="gallery-desc">香港科技大学（HKUST）电子与计算机工程学系教授，IEEE Fellow，2019 年 IEEE 机器人与自动化奖得主；XbotPark 机器人基地与深圳科创学院创始人，大疆创新（DJI）、固高科技等硬科技企业联合创始人/早期导师。</div>
+            <div class="gallery-meta">2026 年 12 月 2 日 &middot; 深圳技术大学学生创业园</div>
+          </div>
+        </figcaption>
+      </figure>
+
+    </div>
+
+  </details>
 
 </section>
 
